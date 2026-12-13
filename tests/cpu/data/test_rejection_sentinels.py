@@ -6,13 +6,17 @@
 import pyarrow as pa
 import pytest
 from datasets import Dataset
+from tokenizers import Tokenizer
+from tokenizers.models import WordLevel
+from tokenizers.pre_tokenizers import Whitespace
+from transformers.tokenization_utils_tokenizers import TokenizersBackend
 
 from halo.configs.grpo_online import OnlineGRPOScriptArguments
-from halo.data.pipeline.coordinated_map import coordinated_map_and_filter
+from halo.data.pipeline.coordinated_map import coordinated_map_and_filter, coordinated_pack
 from halo.data.pipeline.rejected_rows import blank_conversation, build_rejection_row, is_valid_example
 from halo.data.pipeline.text_rows import build_chat_row_processor
 from halo.data.preprocessed.metadata import PreprocessingConfig
-from halo.data.preprocessed.tokenization import tokenize_dataset, tokenize_vlm_dataset
+from halo.data.preprocessed.tokenization import tokenize_dataset, tokenize_documents, tokenize_vlm_dataset
 from halo.data.turn_markers import resolve_eos_token_ids
 from scripts.training.grpo.online import build_rlvr_row_fn
 from tests.common.vlm_fakes import FakeVLMProcessorBase
@@ -234,6 +238,40 @@ def test_tokenize_dataset_text_mode_survives_all_rejected_writer_batch():
         assert row["input_ids"] and all(row["attention_mask"])
 
 
+@pytest.mark.parametrize("append_eos", [False, True])
+@pytest.mark.parametrize("strategy", ["bfd", "bfd_split", "wrapped"])
+def test_pack_after_compacting_text_matches_row_filter(strategy, append_eos):
+    """Cross a packing boundary with a fully rejected writer batch and documents longer than the pack."""
+    texts = [""] * _NUM_REJECTED + [None, " ", "one", "two words", "x " * 21] * 360
+    source = Dataset.from_dict({"body": texts, "labels": [[11]] * len(texts)})
+    config = PreprocessingConfig(
+        model_name_or_path="fake/model",
+        mode="text",
+        text_field="body",
+        pack_sequences=True,
+        append_eos=append_eos,
+        max_length=16,
+        packing_strategy=strategy,
+        num_proc=2,
+    )
+    documents = tokenize_documents(source, _WordTokenizer(), config, "train")
+    reference = tokenize_dataset(source, _WordTokenizer(), config)
+    assert documents.column_names == ["input_ids"]
+    assert documents[:] == reference.remove_columns("attention_mask")[:]
+    expected = coordinated_pack(reference, 16, strategy, split="reference", num_proc=1)
+    actual = coordinated_pack(documents, 16, strategy, num_proc=2)
+    assert actual[:] == expected[:]
+
+
+def test_compacting_text_refuses_all_rejected_shards():
+    source = Dataset.from_dict({"text": [None, "", " ", ""]})
+    config = PreprocessingConfig(
+        model_name_or_path="fake/model", mode="text", append_eos=False, pack_sequences=True, num_proc=2
+    )
+    with pytest.raises(ValueError, match="Every example in the 'test' split was dropped"):
+        tokenize_documents(source, _WordTokenizer(), config, "test")
+
+
 def test_tokenize_dataset_all_rejected_still_fails_loud():
     """A split whose every row is rejected raises and does not train on nothing."""
     dataset = Dataset.from_dict({"text": ["", "", ""]})
@@ -381,3 +419,27 @@ def test_tokenize_vlm_dataset_survives_all_rejected_writer_batch():
 
 if __name__ == "__main__":
     raise SystemExit(pytest.main([__file__, "-v"]))
+
+
+@pytest.mark.parametrize("append_eos", [True, False])
+def test_shared_text_encoder_matches_scalar_ids_and_mask(append_eos):
+    backend = Tokenizer(WordLevel({"<unk>": 0, "a": 1, "b": 2, "<end>": 3}, unk_token="<unk>"))
+    backend.pre_tokenizer = Whitespace()
+    tok = TokenizersBackend(tokenizer_object=backend, eos_token="<end>", unk_token="<unk>")
+    texts = [""] * 2050 + [None, "  ", "b", "a b", "界", "a " * 100, "<end>"] * 39
+    cfg = PreprocessingConfig(
+        model_name_or_path="fake/model",
+        mode="text",
+        pack_sequences=True,
+        append_eos=append_eos,
+        num_proc=3,
+        max_length=16,
+    )
+    source = Dataset.from_dict({"text": texts, "labels": [[9]] * len(texts)})
+    expected = [tok(t, add_special_tokens=False)["input_ids"] for t in texts if t]
+    expected = [ids + ([tok.eos_token_id] if append_eos else []) for ids in expected if ids or append_eos]
+    masked = tokenize_dataset(source, tok, cfg)
+    assert masked[:] == {"input_ids": expected, "attention_mask": [[1] * len(ids) for ids in expected]}
+    assert tokenize_documents(source, tok, cfg, "train")[:] == {"input_ids": expected}
+    tok.backend_tokenizer.enable_truncation(max_length=1)
+    assert tokenize_documents(source, tok, cfg, "other")[:] == {"input_ids": expected}
