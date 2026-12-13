@@ -1,0 +1,4 @@
+RESULT 4133 {"both":16,"cases":96,"collateral":12,"exact":55,"excess":12,"invalid":0,"pairs":48}
+RESULT 5147 {"both":15,"cases":96,"collateral":8,"exact":52,"excess":8,"invalid":0,"pairs":48}
+RESULT 6151 {"both":15,"cases":96,"collateral":2,"exact":52,"excess":2,"invalid":0,"pairs":48}
+MEAN {"both":0.3194444444444444,"collateral":0.0763888888888889,"exact":0.5520833333333334,"invalid":0.0}

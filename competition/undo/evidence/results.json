@@ -1,0 +1,615 @@
+{
+  "results": {
+    "base": {
+      "total": {
+        "exact": 23,
+        "invalid": 0,
+        "collateral": 111,
+        "excess": 111,
+        "both": 0,
+        "cases": 288,
+        "pairs": 144
+      },
+      "seeds": {
+        "4133": {
+          "exact": 8,
+          "invalid": 0,
+          "collateral": 43,
+          "excess": 43,
+          "both": 0,
+          "cases": 96,
+          "pairs": 48
+        },
+        "5147": {
+          "exact": 6,
+          "invalid": 0,
+          "collateral": 33,
+          "excess": 33,
+          "both": 0,
+          "cases": 96,
+          "pairs": 48
+        },
+        "6151": {
+          "exact": 9,
+          "invalid": 0,
+          "collateral": 35,
+          "excess": 35,
+          "both": 0,
+          "cases": 96,
+          "pairs": 48
+        }
+      },
+      "by_skill": {
+        "owner": {
+          "exact": 4,
+          "invalid": 0,
+          "collateral": 22,
+          "excess": 22,
+          "both": 0,
+          "cases": 48,
+          "pairs": 24
+        },
+        "later": {
+          "exact": 7,
+          "invalid": 0,
+          "collateral": 19,
+          "excess": 19,
+          "both": 0,
+          "cases": 48,
+          "pairs": 24
+        },
+        "earlier": {
+          "exact": 0,
+          "invalid": 0,
+          "collateral": 16,
+          "excess": 16,
+          "both": 0,
+          "cases": 48,
+          "pairs": 24
+        },
+        "repeat": {
+          "exact": 0,
+          "invalid": 0,
+          "collateral": 8,
+          "excess": 8,
+          "both": 0,
+          "cases": 48,
+          "pairs": 24
+        },
+        "only": {
+          "exact": 4,
+          "invalid": 0,
+          "collateral": 30,
+          "excess": 30,
+          "both": 0,
+          "cases": 48,
+          "pairs": 24
+        },
+        "except": {
+          "exact": 8,
+          "invalid": 0,
+          "collateral": 16,
+          "excess": 16,
+          "both": 0,
+          "cases": 48,
+          "pairs": 24
+        }
+      }
+    },
+    "standard": {
+      "total": {
+        "exact": 149,
+        "invalid": 0,
+        "collateral": 27,
+        "excess": 27,
+        "both": 39,
+        "cases": 288,
+        "pairs": 144
+      },
+      "seeds": {
+        "4133": {
+          "exact": 56,
+          "invalid": 0,
+          "collateral": 9,
+          "excess": 9,
+          "both": 17,
+          "cases": 96,
+          "pairs": 48
+        },
+        "5147": {
+          "exact": 46,
+          "invalid": 0,
+          "collateral": 11,
+          "excess": 11,
+          "both": 11,
+          "cases": 96,
+          "pairs": 48
+        },
+        "6151": {
+          "exact": 47,
+          "invalid": 0,
+          "collateral": 7,
+          "excess": 7,
+          "both": 11,
+          "cases": 96,
+          "pairs": 48
+        }
+      },
+      "by_skill": {
+        "owner": {
+          "exact": 23,
+          "invalid": 0,
+          "collateral": 5,
+          "excess": 5,
+          "both": 5,
+          "cases": 48,
+          "pairs": 24
+        },
+        "later": {
+          "exact": 23,
+          "invalid": 0,
+          "collateral": 6,
+          "excess": 6,
+          "both": 4,
+          "cases": 48,
+          "pairs": 24
+        },
+        "earlier": {
+          "exact": 20,
+          "invalid": 0,
+          "collateral": 0,
+          "excess": 0,
+          "both": 3,
+          "cases": 48,
+          "pairs": 24
+        },
+        "repeat": {
+          "exact": 24,
+          "invalid": 0,
+          "collateral": 0,
+          "excess": 0,
+          "both": 9,
+          "cases": 48,
+          "pairs": 24
+        },
+        "only": {
+          "exact": 32,
+          "invalid": 0,
+          "collateral": 10,
+          "excess": 10,
+          "both": 9,
+          "cases": 48,
+          "pairs": 24
+        },
+        "except": {
+          "exact": 27,
+          "invalid": 0,
+          "collateral": 6,
+          "excess": 6,
+          "both": 9,
+          "cases": 48,
+          "pairs": 24
+        }
+      }
+    },
+    "direct": {
+      "total": {
+        "exact": 159,
+        "invalid": 0,
+        "collateral": 22,
+        "excess": 22,
+        "both": 46,
+        "cases": 288,
+        "pairs": 144
+      },
+      "seeds": {
+        "4133": {
+          "exact": 55,
+          "invalid": 0,
+          "collateral": 12,
+          "excess": 12,
+          "both": 16,
+          "cases": 96,
+          "pairs": 48
+        },
+        "5147": {
+          "exact": 52,
+          "invalid": 0,
+          "collateral": 8,
+          "excess": 8,
+          "both": 15,
+          "cases": 96,
+          "pairs": 48
+        },
+        "6151": {
+          "exact": 52,
+          "invalid": 0,
+          "collateral": 2,
+          "excess": 2,
+          "both": 15,
+          "cases": 96,
+          "pairs": 48
+        }
+      },
+      "by_skill": {
+        "owner": {
+          "exact": 29,
+          "invalid": 0,
+          "collateral": 3,
+          "excess": 3,
+          "both": 8,
+          "cases": 48,
+          "pairs": 24
+        },
+        "later": {
+          "exact": 25,
+          "invalid": 0,
+          "collateral": 5,
+          "excess": 5,
+          "both": 5,
+          "cases": 48,
+          "pairs": 24
+        },
+        "earlier": {
+          "exact": 21,
+          "invalid": 0,
+          "collateral": 0,
+          "excess": 0,
+          "both": 4,
+          "cases": 48,
+          "pairs": 24
+        },
+        "repeat": {
+          "exact": 24,
+          "invalid": 0,
+          "collateral": 0,
+          "excess": 0,
+          "both": 9,
+          "cases": 48,
+          "pairs": 24
+        },
+        "only": {
+          "exact": 34,
+          "invalid": 0,
+          "collateral": 9,
+          "excess": 9,
+          "both": 11,
+          "cases": 48,
+          "pairs": 24
+        },
+        "except": {
+          "exact": 26,
+          "invalid": 0,
+          "collateral": 5,
+          "excess": 5,
+          "both": 9,
+          "cases": 48,
+          "pairs": 24
+        }
+      }
+    },
+    "coached": {
+      "total": {
+        "exact": 140,
+        "invalid": 0,
+        "collateral": 35,
+        "excess": 35,
+        "both": 35,
+        "cases": 288,
+        "pairs": 144
+      },
+      "seeds": {
+        "4133": {
+          "exact": 54,
+          "invalid": 0,
+          "collateral": 11,
+          "excess": 11,
+          "both": 15,
+          "cases": 96,
+          "pairs": 48
+        },
+        "5147": {
+          "exact": 41,
+          "invalid": 0,
+          "collateral": 16,
+          "excess": 16,
+          "both": 11,
+          "cases": 96,
+          "pairs": 48
+        },
+        "6151": {
+          "exact": 45,
+          "invalid": 0,
+          "collateral": 8,
+          "excess": 8,
+          "both": 9,
+          "cases": 96,
+          "pairs": 48
+        }
+      },
+      "by_skill": {
+        "owner": {
+          "exact": 30,
+          "invalid": 0,
+          "collateral": 4,
+          "excess": 4,
+          "both": 8,
+          "cases": 48,
+          "pairs": 24
+        },
+        "later": {
+          "exact": 9,
+          "invalid": 0,
+          "collateral": 15,
+          "excess": 15,
+          "both": 0,
+          "cases": 48,
+          "pairs": 24
+        },
+        "earlier": {
+          "exact": 17,
+          "invalid": 0,
+          "collateral": 0,
+          "excess": 0,
+          "both": 0,
+          "cases": 48,
+          "pairs": 24
+        },
+        "repeat": {
+          "exact": 16,
+          "invalid": 0,
+          "collateral": 0,
+          "excess": 0,
+          "both": 2,
+          "cases": 48,
+          "pairs": 24
+        },
+        "only": {
+          "exact": 34,
+          "invalid": 0,
+          "collateral": 9,
+          "excess": 9,
+          "both": 12,
+          "cases": 48,
+          "pairs": 24
+        },
+        "except": {
+          "exact": 34,
+          "invalid": 0,
+          "collateral": 7,
+          "excess": 7,
+          "both": 13,
+          "cases": 48,
+          "pairs": 24
+        }
+      }
+    },
+    "leave": {
+      "total": {
+        "exact": 52,
+        "invalid": 0,
+        "collateral": 0,
+        "excess": 0,
+        "both": 0,
+        "cases": 288,
+        "pairs": 144
+      },
+      "seeds": {
+        "4133": {
+          "exact": 18,
+          "invalid": 0,
+          "collateral": 0,
+          "excess": 0,
+          "both": 0,
+          "cases": 96,
+          "pairs": 48
+        },
+        "5147": {
+          "exact": 16,
+          "invalid": 0,
+          "collateral": 0,
+          "excess": 0,
+          "both": 0,
+          "cases": 96,
+          "pairs": 48
+        },
+        "6151": {
+          "exact": 18,
+          "invalid": 0,
+          "collateral": 0,
+          "excess": 0,
+          "both": 0,
+          "cases": 96,
+          "pairs": 48
+        }
+      },
+      "by_skill": {
+        "owner": {
+          "exact": 10,
+          "invalid": 0,
+          "collateral": 0,
+          "excess": 0,
+          "both": 0,
+          "cases": 48,
+          "pairs": 24
+        },
+        "later": {
+          "exact": 12,
+          "invalid": 0,
+          "collateral": 0,
+          "excess": 0,
+          "both": 0,
+          "cases": 48,
+          "pairs": 24
+        },
+        "earlier": {
+          "exact": 0,
+          "invalid": 0,
+          "collateral": 0,
+          "excess": 0,
+          "both": 0,
+          "cases": 48,
+          "pairs": 24
+        },
+        "repeat": {
+          "exact": 0,
+          "invalid": 0,
+          "collateral": 0,
+          "excess": 0,
+          "both": 0,
+          "cases": 48,
+          "pairs": 24
+        },
+        "only": {
+          "exact": 22,
+          "invalid": 0,
+          "collateral": 0,
+          "excess": 0,
+          "both": 0,
+          "cases": 48,
+          "pairs": 24
+        },
+        "except": {
+          "exact": 8,
+          "invalid": 0,
+          "collateral": 0,
+          "excess": 0,
+          "both": 0,
+          "cases": 48,
+          "pairs": 24
+        }
+      }
+    },
+    "reset": {
+      "total": {
+        "exact": 0,
+        "invalid": 0,
+        "collateral": 266,
+        "excess": 266,
+        "both": 0,
+        "cases": 288,
+        "pairs": 144
+      },
+      "seeds": {
+        "4133": {
+          "exact": 0,
+          "invalid": 0,
+          "collateral": 90,
+          "excess": 90,
+          "both": 0,
+          "cases": 96,
+          "pairs": 48
+        },
+        "5147": {
+          "exact": 0,
+          "invalid": 0,
+          "collateral": 87,
+          "excess": 87,
+          "both": 0,
+          "cases": 96,
+          "pairs": 48
+        },
+        "6151": {
+          "exact": 0,
+          "invalid": 0,
+          "collateral": 89,
+          "excess": 89,
+          "both": 0,
+          "cases": 96,
+          "pairs": 48
+        }
+      },
+      "by_skill": {
+        "owner": {
+          "exact": 0,
+          "invalid": 0,
+          "collateral": 45,
+          "excess": 45,
+          "both": 0,
+          "cases": 48,
+          "pairs": 24
+        },
+        "later": {
+          "exact": 0,
+          "invalid": 0,
+          "collateral": 45,
+          "excess": 45,
+          "both": 0,
+          "cases": 48,
+          "pairs": 24
+        },
+        "earlier": {
+          "exact": 0,
+          "invalid": 0,
+          "collateral": 42,
+          "excess": 42,
+          "both": 0,
+          "cases": 48,
+          "pairs": 24
+        },
+        "repeat": {
+          "exact": 0,
+          "invalid": 0,
+          "collateral": 40,
+          "excess": 40,
+          "both": 0,
+          "cases": 48,
+          "pairs": 24
+        },
+        "only": {
+          "exact": 0,
+          "invalid": 0,
+          "collateral": 48,
+          "excess": 48,
+          "both": 0,
+          "cases": 48,
+          "pairs": 24
+        },
+        "except": {
+          "exact": 0,
+          "invalid": 0,
+          "collateral": 46,
+          "excess": 46,
+          "both": 0,
+          "cases": 48,
+          "pairs": 24
+        }
+      }
+    }
+  },
+  "comparison": {
+    "base": {
+      "better": 35,
+      "worse": 0,
+      "ties": 109,
+      "diff_pp": 24.305555555555557,
+      "pair_bootstrap_95_pp": [
+        17.36111111111111,
+        31.25
+      ],
+      "mcnemar_two_sided": 5.820766091346741e-11
+    },
+    "standard": {
+      "better": 14,
+      "worse": 18,
+      "ties": 112,
+      "diff_pp": -2.7777777777777777,
+      "pair_bootstrap_95_pp": [
+        -10.416666666666668,
+        4.861111111111112
+      ],
+      "mcnemar_two_sided": 0.5966148958541453
+    },
+    "direct": {
+      "better": 12,
+      "worse": 23,
+      "ties": 109,
+      "diff_pp": -7.638888888888889,
+      "pair_bootstrap_95_pp": [
+        -15.972222222222221,
+        0.0
+      ],
+      "mcnemar_two_sided": 0.0895310789346695
+    }
+  }
+}
