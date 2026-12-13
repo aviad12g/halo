@@ -1,0 +1,15 @@
+Clean run with the public adapter and upstream base, 2026-12-13 UTC.
+NVIDIA RTX PRO 6000 Blackwell Server Edition, 97312 MiB
+408840917eb15bcaad06e82ad61e00944f2f694f20077b8ff3d0bf88415e5399  /tmp/keep-edits/coached-fields.jsonl
+BEGIN nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16 Sun Dec 13 21:41:38 UTC 2026
+RESULT 4133 {"both":0,"cases":96,"collateral":43,"exact":8,"excess":43,"invalid":0,"pairs":48}
+RESULT 5147 {"both":0,"cases":96,"collateral":33,"exact":6,"excess":33,"invalid":0,"pairs":48}
+RESULT 6151 {"both":0,"cases":96,"collateral":35,"exact":9,"excess":35,"invalid":0,"pairs":48}
+MEAN {"both":0.0,"collateral":0.3854166666666667,"exact":0.0798611111111111,"invalid":0.0}
+DONE nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16 Sun Dec 13 21:42:19 UTC 2026
+BEGIN AviadCoh/keep-their-edits-nemotron Sun Dec 13 21:42:19 UTC 2026
+RESULT 4133 {"both":15,"cases":96,"collateral":11,"exact":54,"excess":11,"invalid":0,"pairs":48}
+RESULT 5147 {"both":11,"cases":96,"collateral":16,"exact":41,"excess":16,"invalid":0,"pairs":48}
+RESULT 6151 {"both":9,"cases":96,"collateral":8,"exact":45,"excess":8,"invalid":0,"pairs":48}
+MEAN {"both":0.24305555555555555,"collateral":0.12152777777777778,"exact":0.4861111111111111,"invalid":0.0}
+DONE AviadCoh/keep-their-edits-nemotron Sun Dec 13 21:42:49 UTC 2026
