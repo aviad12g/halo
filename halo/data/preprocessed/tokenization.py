@@ -5,6 +5,8 @@ import logging
 from collections.abc import Callable
 from typing import Any
 
+import pyarrow as pa
+import pyarrow.compute as pc
 import torch
 from datasets import Dataset, Features
 from jinja2 import TemplateError
@@ -26,7 +28,7 @@ from halo.data.pipeline.coordinated_map import coordinated_filter, coordinated_m
 from halo.data.pipeline.rejected_rows import is_valid_example, report_rejected_rows
 from halo.data.pipeline.text_rows import build_chat_row_processor, build_text_row_processor, text_render_kwargs
 from halo.data.pipeline.vlm_rows import build_vlm_history
-from halo.data.preprocessed.metadata import PreprocessingConfig
+from halo.data.preprocessed.metadata import PreprocessingConfig, is_chat_bake
 from halo.data.turn_markers import resolve_eos_token_ids, tokenize_response_template
 from halo.data.vlm_render import (
     VLM_GRID_COLUMNS,
@@ -104,6 +106,13 @@ def resolve_label_eos_token_ids(config: PreprocessingConfig, tokenizer: PreTrain
     return resolve_eos_token_ids(tokenizer, hf_config, generation_config)
 
 
+def _valid_text_rows(batch: pa.Table) -> pa.ChunkedArray:
+    """Raw text has one mask bit per token, all ones for real rows and [0] for a rejection.
+    A fixed-width slice pads an empty encoding with null, so it drops even with EOS disabled."""
+    first = pc.list_slice(batch["attention_mask"], 0, 1, return_fixed_size_list=True)
+    return pc.fill_null(pc.equal(pc.list_element(first, 0), 1), False)
+
+
 def _drop_rejected_rows(
     tokenized: Dataset,
     config: PreprocessingConfig,
@@ -115,12 +124,20 @@ def _drop_rejected_rows(
 ) -> Dataset:
     """Refuses a split that lost every row: a config error, and ``cause`` names the ones that apply to ``stage``."""
     original_len = len(tokenized)
-    tokenized = coordinated_filter(
-        tokenized,
-        is_valid_example,
-        desc=f"filtering {split_name}",
-        num_proc=resolve_map_num_proc(config.num_proc),
-    )
+    desc = f"filtering {split_name}"
+    if is_chat_bake(config.mode, config.is_vlm):
+        tokenized = coordinated_filter(
+            tokenized, is_valid_example, desc=desc, num_proc=resolve_map_num_proc(config.num_proc)
+        )
+    else:
+        # Reading one bit per document in Arrow avoids decoding every token into Python in a second worker pool.
+        form = tokenized.format
+        kept = coordinated_filter(
+            tokenized.with_format("arrow"), _valid_text_rows, desc=desc, num_proc=1, batched=True
+        )
+        tokenized = kept.with_format(
+            form["type"], form["columns"], form["output_all_columns"], **form["format_kwargs"]
+        )
     filtered_len = len(tokenized)
 
     if original_len > 0 and filtered_len == 0:

@@ -234,6 +234,24 @@ def test_tokenize_dataset_text_mode_survives_all_rejected_writer_batch():
         assert row["input_ids"] and all(row["attention_mask"])
 
 
+@pytest.mark.parametrize("append_eos", [False, True])
+def test_text_filter_preserves_empty_encodings_order_and_format(append_eos):
+    """An empty string is rejected before encoding. Whitespace tokenizes to no ids and survives only with EOS."""
+    dataset = Dataset.from_dict({"body": ["one two three", "", "   ", None, "last"]})
+    config = PreprocessingConfig(
+        model_name_or_path="fake/model",
+        mode="text",
+        text_field="body",
+        max_length=3,
+        append_eos=append_eos,
+        num_proc=1,
+    )
+    result = tokenize_dataset(dataset, _WordTokenizer(), config)
+    expected = [[2, 3, 7], [7], [2, 7]] if append_eos else [[2, 3, 4], [2]]
+    assert result.format["type"] is None
+    assert result[:] == {"input_ids": expected, "attention_mask": [[1] * len(ids) for ids in expected]}
+
+
 def test_tokenize_dataset_all_rejected_still_fails_loud():
     """A split whose every row is rejected raises and does not train on nothing."""
     dataset = Dataset.from_dict({"text": ["", "", ""]})
