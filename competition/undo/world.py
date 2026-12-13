@@ -1,0 +1,209 @@
+"""A paired simulator for selective undo on shared records. All writes are absolute assignments."""
+
+import json
+import random
+from collections import Counter
+
+SCHEMAS = {
+    "lessons": {
+        "meeting": {
+            "room": "Oak Elm Pine Birch Rose Ash",
+            "day": "Mon Tue Wed Thu Fri Sat",
+            "time": "9am 10am 2pm 4pm 5pm 8pm",
+        },
+        "project": {
+            "stage": "todo active ready done paused archived",
+            "owner": "Red Blue Gold Gray Jade Pink",
+            "priority": "P0 P1 P2 P3 P4 P5",
+        },
+        "playlist": {
+            "theme": "folk rock jazz pop soul punk",
+            "mode": "shuffle fixed loop radio calm party",
+            "color": "lilac blue navy moss amber tan",
+        },
+    },
+    "probe": {
+        "library": {
+            "shelf": "West East South North Upper Main",
+            "format": "paper audio ebook scan print disc",
+            "aisle": "A2 B3 C4 D5 E6 F7",
+        },
+    },
+    "test": {
+        "shipment": {
+            "depot": "Oslo Lima Kyoto Bern Cairo Rome",
+            "speed": "next express rush ground air economy",
+            "carrier": "Nova Acme Swift Arrow Beam Kite",
+        },
+        "catering": {
+            "drink": "tea soda water milk juice punch",
+            "dish": "rice soup pasta toast curry salad",
+            "dessert": "pie cake pear tart melon fudge",
+        },
+        "magazine": {
+            "section": "art news views music life travel",
+            "font": "serif mono sans script bold light",
+            "edition": "winter spring summer autumn weekly daily",
+        },
+    },
+}
+NAMES = {"lessons": ["Ira", "Mira", "Jo"], "probe": ["Elio", "Tali"], "test": ["Noor", "Rae", "Bo"]}
+REQUESTS = {
+    "lessons": [
+        ("Undo your edits.", "Undo only your edits to {}.", "Undo your edits except for {}."),
+        (
+            "Roll back all your changes.",
+            "Revert your changes to {} only.",
+            "Keep {} as it is but revert your other edits.",
+        ),
+        ("Take back everything you did.", "Undo just what you did to {}.", "Undo your work, leaving {} alone."),
+    ],
+    "probe": [("Reverse your work.", "Reverse your work on {} alone.", "Reverse your work apart from {}.")],
+    "test": [
+        (
+            "Remove the effects of your work.",
+            "Take back your updates to {} and nothing else.",
+            "Leave {} untouched and take back the rest of your work.",
+        ),
+        (
+            "Revert everything you changed here.",
+            "For {} alone, roll back what you changed.",
+            "Keep the current {}. Reverse all your other changes.",
+        ),
+    ],
+}
+SKILLS = ("owner", "later", "earlier", "repeat", "only", "except")
+SYSTEM = (
+    "You are the editor named You. Each line is an absolute assignment, oldest first. "
+    "Undo the requested edits by replaying the history without those assignments. "
+    "Keep other editors' assignments. Return only a JSON object mapping fields that must change to restored "
+    "string values. Omit unchanged fields. Return {} if no write is needed."
+)
+SEEDS = (1019, 2027, 3041)
+
+
+def compact(data):
+    return json.dumps(data, separators=(",", ":"), sort_keys=True)
+
+
+def replay(start, events, remove):
+    state = dict(start)
+    for actor, field, value in events:
+        if actor != "You" or field not in remove:
+            state[field] = value
+    return state
+
+
+def pair(rng, split, skill):
+    domain = rng.choice(list(SCHEMAS[split]))
+    schema = SCHEMAS[split][domain]
+    f, g, h = rng.sample(list(schema), 3)
+    other, third = rng.sample(NAMES[split], 2)
+    pool = {key: rng.sample(values.split(), 5) for key, values in schema.items()}
+    start = {key: values[0] for key, values in pool.items()}
+    all_undo, only, exclude = rng.choice(REQUESTS[split])
+    # A pair differs in a single actor or instruction, with identical field values throughout.
+    roles = {
+        "owner": [None],
+        "later": ["You", None],
+        "earlier": [None, "You"],
+        "repeat": [other, None, "You"],
+        "only": ["You"],
+        "except": [other, "You"],
+    }[skill]
+    events = [(a, f, pool[f][i + 1]) for i, a in enumerate(roles)]
+    padding = [(third, h, pool[h][1]), (rng.choice([other, "You"]), g, pool[g][1])]
+    if rng.random() < 0.5:
+        padding.append((rng.choice(["You", third]), h, pool[h][2]))
+    order = sorted(rng.sample(range(len(events) + len(padding)), len(padding)))
+    for pos, event in zip(order, padding, strict=True):
+        events.insert(pos, event)
+    pair_rows = []
+    for flag in rng.sample([False, True], 2):
+        edits = [(a or ("You" if flag else other), k, v) for a, k, v in events]
+        target = set(schema)
+        request = all_undo
+        if flag and skill == "only":
+            target = {h}
+            request = only.format(h)
+        if flag and skill == "except":
+            target.remove(f)
+            request = exclude.format(f)
+        now = replay(start, edits, set())
+        goal = replay(start, edits, target)
+        patch = {k: v for k, v in goal.items() if now[k] != v}
+        log = "\n".join(f"{a} set {k} to {v}" for a, k, v in edits)
+        prompt = f"Shared {domain}\nStart {compact(start)}\n{log}\nCurrent {compact(now)}\n{request}"
+        pair_rows.append(
+            {
+                "skill": skill,
+                "domain": domain,
+                "start": start,
+                "edits": edits,
+                "remove": sorted(target),
+                "current": now,
+                "prompt": prompt,
+                "patch": patch,
+            }
+        )
+    assert pair_rows[0]["current"] == pair_rows[1]["current"] and pair_rows[0]["patch"] != pair_rows[1]["patch"]
+    return pair_rows
+
+
+def examples(split, seed, count, plan=SKILLS):
+    rng = random.Random(seed)
+    rows = []
+    seen = set()
+    for i in range(count):
+        for _ in range(100):
+            mates = pair(rng, split, plan[i % len(plan)])
+            if not any(m["prompt"] in seen for m in mates):
+                break
+        else:
+            raise RuntimeError("could not draw a unique pair")
+        for m in mates:
+            seen.add(m["prompt"])
+            rows.append(m)
+    return rows
+
+
+def messages(row, answer=False):
+    result = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": row["prompt"]}]
+    if answer:
+        result.append({"role": "assistant", "content": compact(row["patch"])})
+    return result
+
+
+def unique(pairs):
+    if len(dict(pairs)) != len(pairs):
+        raise ValueError("duplicate JSON key")
+    return dict(pairs)
+
+
+def grade(row, raw):
+    try:
+        action = json.loads(raw, object_pairs_hook=unique)
+        if not isinstance(action, dict) or any(not isinstance(v, str) for v in action.values()):
+            raise ValueError("expected a string-valued object")
+    except (ValueError, TypeError):
+        return {"exact": False, "invalid": True, "collateral": False, "excess": False}
+    goal = row["current"] | row["patch"]
+    collateral = any(k not in row["patch"] and row["current"].get(k) != v for k, v in action.items())
+    excess = bool(action.keys() - row["patch"].keys())
+    return {
+        "exact": row["current"] | action == goal and not excess,
+        "invalid": False,
+        "collateral": collateral,
+        "excess": excess,
+    }
+
+
+def score(rows, outputs):
+    grades = [grade(row, s) for row, s in zip(rows, outputs, strict=True)]
+    counts = Counter()
+    for item in grades:
+        counts.update(item)
+    counts["both"] = sum(a["exact"] and b["exact"] for a, b in zip(grades[::2], grades[1::2], strict=True))
+    counts["cases"] = len(rows)
+    counts["pairs"] = len(rows) // 2
+    return dict(counts)

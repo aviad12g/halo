@@ -1,0 +1,95 @@
+"""A model plans lessons, a separate model critiques instruction and student errors, and a simulator checks labels."""
+
+import gc
+import json
+import re
+from pathlib import Path
+
+import torch
+from evaluate import generate, load_model
+from world import SKILLS, compact, examples, grade, messages, score
+
+TEACHER = ("Qwen/Qwen2.5-7B-Instruct", "a09a35458c702b33eeacc393d103063234e8bc28")
+CRITIC = ("Qwen/Qwen3-4B-Instruct-2507", "cdbee75f17c01a7cc42f958dc650907174af0554")
+GUIDE = """Design a curriculum for a small assistant learning selective undo. Every lesson contains two histories with identical current values but different ideal JSON patches. Applications differ at test time.
+Six possible lessons in this exact order:
+owner = a single edit by you versus a coworker
+later = your edit was overwritten by you versus a coworker
+earlier = your edit follows your own versus another person's edit
+repeat = long chain of edits where you must sometimes restore an intermediate value
+only = undo all versus undo only one specified field
+except = undo all versus keep a named field and undo the rest.
+An independent simulator labels each exercise and checks every answer."""
+PLAN = """Allocate training among the six lessons. Give each at least 1 and at most 50 weight units. Higher weights buy more examples. Reply with a JSON array of six positive integer weights in the stated order followed by one sentence explaining the choice. Do not write code."""
+ROOT = Path("/tmp/keep-edits")
+
+
+def consult(engine, question):
+    return generate(engine, [[{"role": "user", "content": question}]], limit=256)[0]
+
+
+def allocate(engine, context):
+    question = GUIDE + "\n" + context + "\n" + PLAN
+    for _ in range(3):
+        raw = consult(engine, question)
+        m = re.search(r"\[\s*\d+(?:\s*,\s*\d+){5}\s*\]", raw)
+        if m:
+            values = json.loads(m[0])
+            if all(1 <= n <= 50 for n in values):
+                return {"weights": values, "answer": raw}
+        question += "\nReturn only the 6-element JSON array with integers from 1 through 50."
+    raise ValueError("Unusable teacher plan")
+
+
+def analyze(rows, answers):
+    parts = []
+    for skill in SKILLS:
+        sub = [(r, a) for r, a in zip(rows, answers, strict=True) if r["skill"] == skill]
+        stats = score([r for r, a in sub], [a for r, a in sub])
+        parts.append(skill + " " + compact(stats))
+        for r, a in sub:
+            if not grade(r, a)["exact"]:
+                parts.append(r["prompt"] + "\nStudent " + a[:180] + "\nExpected " + compact(r["patch"]))
+                break
+    return "\n".join(parts)
+
+
+def design():
+    probes = examples("probe", 812, 48)
+    student = load_model()
+    answers = generate(student, [messages(r) for r in probes])
+    report = analyze(probes, answers)
+    del student
+    gc.collect()
+    torch.cuda.empty_cache()
+    teacher = load_model(*TEACHER)
+    standard = allocate(teacher, "Design introductory training without student feedback.")
+    intro = compact(standard) + "\nExamples of the initial teaching material:\n"
+    intro += "\n".join(r["prompt"] + "\nAnswer " + compact(r["patch"]) for r in examples("lessons", 217, 6)[::2])
+    context = "First proposal: " + intro + "\nStudent diagnostic on separate library records:\n" + report
+    direct = allocate(teacher, context + "\nAdapt the first curriculum to this evidence.")
+    critic = load_model(*CRITIC)
+    note = consult(
+        critic,
+        GUIDE
+        + "\n"
+        + context
+        + "\nWrite a short coaching note to the teacher. First identify a weakness in the proposed lessons themselves. Then explain at least one concrete student error and what teaching gap might cause it. Recommend specific changes to the allocation for generalization, including a measurable prediction. Address the teacher directly.",
+    )
+    coached = allocate(
+        teacher,
+        context + "\nAdapt the first curriculum to this evidence. Follow the independent critic's advice:\n" + note,
+    )
+    record = {
+        "standard": standard,
+        "direct": direct,
+        "coached": coached,
+        "note": note,
+        "diagnostic": report,
+        "predictions": answers,
+    }
+    (ROOT / "plans.json").write_text(compact(record))
+
+
+if __name__ == "__main__":
+    design()
