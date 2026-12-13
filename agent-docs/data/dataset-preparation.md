@@ -77,7 +77,10 @@ Over-length rows are dropped in `chat` and `--is_vlm` mode. `--mode text` instea
 truncates each document to `--max_length` (reserving the last slot for the appended EOS), unless
 `--pack_sequences` is set. For packed raw text the map passes only nonempty token sequences
 to the packer in source order. It skips the temporary attention masks and filters before
-packing batches are formed. A nonempty string that encodes to no tokens survives if it gets an EOS.
+packing batches are formed. With a standard Hugging Face fast tokenizer in unpadded, untruncated
+mode, up to `num_proc` threads share the encoder and return the documents in source order.
+A custom encoding call or an active padding, truncation or dropout setting keeps the row-wise
+encoder. Direct calls to `tokenize_dataset` still return an attention mask. A nonempty string that encodes to no tokens survives if it gets an EOS.
 
 If dropping empties a split the script raises and names the usual cause: a wrong
 `--conversation_field`, or an `--assistant_message_template` that does not match the rendered

@@ -6,6 +6,10 @@
 import pyarrow as pa
 import pytest
 from datasets import Dataset
+from tokenizers import Tokenizer
+from tokenizers.models import WordLevel
+from tokenizers.pre_tokenizers import Whitespace
+from transformers.tokenization_utils_tokenizers import TokenizersBackend
 
 from halo.configs.grpo_online import OnlineGRPOScriptArguments
 from halo.data.pipeline.coordinated_map import coordinated_map_and_filter, coordinated_pack
@@ -415,3 +419,27 @@ def test_tokenize_vlm_dataset_survives_all_rejected_writer_batch():
 
 if __name__ == "__main__":
     raise SystemExit(pytest.main([__file__, "-v"]))
+
+
+@pytest.mark.parametrize("append_eos", [True, False])
+def test_shared_text_encoder_matches_scalar_ids_and_mask(append_eos):
+    backend = Tokenizer(WordLevel({"<unk>": 0, "a": 1, "b": 2, "<end>": 3}, unk_token="<unk>"))
+    backend.pre_tokenizer = Whitespace()
+    tok = TokenizersBackend(tokenizer_object=backend, eos_token="<end>", unk_token="<unk>")
+    texts = [""] * 2050 + [None, "  ", "b", "a b", "界", "a " * 100, "<end>"] * 39
+    cfg = PreprocessingConfig(
+        model_name_or_path="fake/model",
+        mode="text",
+        pack_sequences=True,
+        append_eos=append_eos,
+        num_proc=3,
+        max_length=16,
+    )
+    source = Dataset.from_dict({"text": texts, "labels": [[9]] * len(texts)})
+    expected = [tok(t, add_special_tokens=False)["input_ids"] for t in texts if t]
+    expected = [ids + ([tok.eos_token_id] if append_eos else []) for ids in expected if ids or append_eos]
+    masked = tokenize_dataset(source, tok, cfg)
+    assert masked[:] == {"input_ids": expected, "attention_mask": [[1] * len(ids) for ids in expected]}
+    assert tokenize_documents(source, tok, cfg, "train")[:] == {"input_ids": expected}
+    tok.backend_tokenizer.enable_truncation(max_length=1)
+    assert tokenize_documents(source, tok, cfg, "other")[:] == {"input_ids": expected}

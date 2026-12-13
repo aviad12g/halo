@@ -3,14 +3,17 @@
 import functools
 import logging
 from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
 from typing import Any
 
+import pyarrow as pa
 import torch
 from datasets import Dataset, Features, List, Value
 from jinja2 import TemplateError
 from PIL import UnidentifiedImageError
 from PIL.Image import DecompressionBombError
 from transformers import AutoConfig, PreTrainedTokenizer
+from transformers.tokenization_utils_tokenizers import TokenizersBackend
 
 from halo.data.chat_render import warn_if_reply_misses_generation_prompt
 from halo.data.completion_spans import (
@@ -220,28 +223,78 @@ def _bake_labels(
     )
 
 
+def _can_share_encoder(tokenizer: PreTrainedTokenizer) -> bool:
+    """Only dispatch plain, stateless HF encoding. A proxy or a model-specific call owns its semantics."""
+    cls = type(tokenizer)
+    if not issubclass(cls, TokenizersBackend):
+        return False
+    backend = tokenizer.backend_tokenizer
+    return (
+        cls.__call__ is TokenizersBackend.__call__
+        and cls._encode_plus is TokenizersBackend._encode_plus
+        and backend.padding is None
+        and backend.truncation is None
+        and backend.encode_special_tokens == tokenizer.split_special_tokens
+        and not getattr(backend.model, "dropout", None)
+    )
+
+
+def _encode_documents(texts: list[str], tokenizer: PreTrainedTokenizer, workers: int) -> list[list[int]]:
+    """Share one read-only native vocabulary. Ordered chunks bound scheduling overhead on short documents."""
+
+    def encode(chunk):
+        return [e.ids for e in tokenizer.backend_tokenizer.encode_batch_fast(chunk, add_special_tokens=False)]
+
+    if workers <= 1 or len(texts) <= 16:
+        return encode(texts)
+    chunks = (texts[i : i + 16] for i in range(0, len(texts), 16))
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        return [ids for part in pool.map(encode, chunks) for ids in part]
+
+
 def tokenize_documents(
-    dataset: Dataset, tokenizer: PreTrainedTokenizer, config: PreprocessingConfig, split: str
+    dataset: Dataset,
+    tokenizer: PreTrainedTokenizer,
+    config: PreprocessingConfig,
+    split: str,
+    *,
+    with_mask: bool = False,
 ) -> Dataset:
-    """Emit valid raw documents in order for coordinated_pack, which never consumes the attention mask."""
+    """Encode packed raw text without truncation. Only direct callers retaining the mask need its all-ones buffer."""
     tokenizer = resolve_tokenizer_backend(tokenizer, config.tokenizer_backend)
     field = config.text_field
     eos_id = tokenizer.eos_token_id if config.append_eos else None
+    workers = resolve_map_num_proc(config.num_proc)
+    shared = _can_share_encoder(tokenizer)
+    features = Features({"input_ids": List(Value("int32"))})
+    if with_mask:
+        features["attention_mask"] = List(Value("int8"))
 
     def documents(batch):
-        # A real row has an all-ones mask. An empty encoding survives only if EOS made it nonempty.
-        ids = (encode_text_document(text, tokenizer, eos_id) for text in batch.get(field, ()))
-        return {"input_ids": [row for row in ids if row]}
+        texts = [t for t in batch.get(field, ()) if isinstance(t, str) and t]
+        if shared:
+            sequences = _encode_documents(texts, tokenizer, workers)
+            if eos_id is not None:
+                for ids in sequences:
+                    ids.append(eos_id)
+        else:
+            sequences = [encode_text_document(text, tokenizer, eos_id) for text in texts]
+        tokens = pa.array([ids for ids in sequences if ids], type=pa.list_(pa.int32()))
+        columns = {"input_ids": tokens}
+        if with_mask:
+            ones = pa.repeat(pa.scalar(1, type=pa.int8()), len(tokens.values))
+            columns["attention_mask"] = pa.ListArray.from_arrays(tokens.offsets, ones)
+        return pa.table(columns)
 
     rows = coordinated_map(
         dataset,
         documents,
         desc=f"tokenizing {split}",
-        num_proc=resolve_map_num_proc(config.num_proc),
+        num_proc=1 if shared else workers,
         batched=True,
+        batch_size=2048 if shared else 1000,
         remove_columns=list(dataset.column_names),
-        # Even a worker whose first batch is entirely rejected writes the same type.
-        features=Features({"input_ids": List(Value("int32"))}),
+        features=features,
     )
     if len(dataset) and not len(rows):
         raise ValueError(
@@ -264,6 +317,8 @@ def tokenize_dataset(
     Refuses ``reasoning_effort_field`` under a template that renders no level, as run setup does, since a run training
     the baked rows renders none of them."""
     reject_unrendered_reasoning_effort(tokenizer, config.reasoning_effort_field)
+    if config.mode == "text" and config.pack_sequences and not config.train_on_completions_only:
+        return tokenize_documents(dataset, tokenizer, config, split_name, with_mask=True)
     tokenizer = resolve_tokenizer_backend(tokenizer, config.tokenizer_backend)
     if config.mode != "text" and eos_token_ids is None:
         eos_token_ids = resolve_label_eos_token_ids(config, tokenizer)
