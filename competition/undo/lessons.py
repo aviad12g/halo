@@ -51,12 +51,16 @@ def materialize(plans):
     return pool, allocation
 
 
-def build(plans, answers, destination):
+def build(plans, answers, destination, revisions=None):
     pool, allocation = materialize(plans)
     assert pool.keys() == answers.keys()
+    if revisions is not None:
+        failed = {k for k, r in pool.items() if not grade(r, answers[k])["exact"]}
+        assert failed == revisions.keys()
     destination.mkdir(exist_ok=True, parents=True)
     for arm, ids in allocation.items():
         accepted = 0
+        revised = 0
         output = []
         for key in ids:
             row = pool[key]
@@ -64,8 +68,14 @@ def build(plans, answers, destination):
             if grade(row, answers[key])["exact"]:
                 dialog[-1]["content"] = compact(json.loads(answers[key]))
                 accepted += 1
+            elif revisions and grade(row, revisions[key])["exact"]:
+                dialog[-1]["content"] = compact(json.loads(revisions[key]))
+                revised += 1
+            assert json.loads(dialog[-1]["content"]) == row["patch"]
             output.append(compact({"messages": dialog}))
-        sys.stdout.write(f"{arm}: {accepted}/{len(ids)} teacher patches accepted, remainder repaired by replay\n")
+        sys.stdout.write(
+            f"{arm}: {accepted} first try, {revised} on revision, {len(ids) - accepted - revised} repaired by replay\n"
+        )
         (destination / f"{arm}.jsonl").write_text("\n".join(output) + "\n")
 
 
@@ -78,4 +88,5 @@ if __name__ == "__main__":
         json.loads((args.source / "plans.json").read_text()),
         json.loads((args.source / "demonstrations.json").read_text()),
         args.out,
+        json.loads((args.source / "revisions.json").read_text())["updates"],
     )

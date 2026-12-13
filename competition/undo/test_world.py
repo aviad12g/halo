@@ -1,7 +1,10 @@
 """Independent oracle and grader acceptance tests."""
 
+import json
 import unittest
+from pathlib import Path
 
+from lessons import ARMS, SIZE, materialize
 from world import SEEDS, compact, examples, grade, score
 
 
@@ -26,6 +29,17 @@ class WorldTest(unittest.TestCase):
                     )
                     self.assertEqual(row["patch"].get(field, row["current"][field]), value)
                     self.assertEqual(field in row["patch"], value != row["current"][field])
+
+    def test_frozen_splits(self):
+        plans = json.loads((Path(__file__).parent / "evidence" / "plans.json").read_text())
+        rows, allocation = materialize(plans)
+        self.assertEqual(len(rows), len({r["prompt"] for r in rows.values()}))
+        for arm in ARMS:
+            self.assertEqual(len(set(allocation[arm])), SIZE * 2)
+        held_out = [r for s in SEEDS for r in examples("test", s, 48)] + examples("probe", 812, 48)
+        for field in ("domain", "prompt"):
+            self.assertFalse({r[field] for r in held_out} & {r[field] for r in rows.values()})
+        self.assertFalse({k for r in held_out for k in r["start"]} & {k for r in rows.values() for k in r["start"]})
 
     def test_overwrite(self):
         row = {"current": {"room": "C", "time": "11"}, "patch": {"time": "10"}}
