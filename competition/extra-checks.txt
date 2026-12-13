@@ -1,30 +1,23 @@
-Additional CPU checks using the same source patch for both tokenizers.
+Shared source patch on Halo 1.3.1 Blackwell. Only the manifest, branch and model-specific evidence differ.
+Focused data preparation and convention suites were run with Hub fixtures available.
 pytest -m cpu tests/cpu/data/{test_preprocessing,test_full_sequence_bake,test_prepare_baked_splits,test_sft_raw_text_splits}.py
-58 passed, 4 skipped, 145 warnings in 226.84s (0:03:46)
+pytest -m cpu tests/cpu/conventions/test_fixed_batch_date_pin.py
+pytest -m cpu tests/cpu/conventions
+pytest -m cpu tests/cpu/data/{test_rejection_sentinels,test_pack_dataset_coordinated}.py
 
-In the Halo 1.3.1 Blackwell image, run the supplementary Python script linked from the writeup with the checkout root on PYTHONPATH.
-Each line records a successful comparison of the compact map and the per-row map followed by the original filter.
-Columns are model, packing strategy, append EOS, input count, retained count, packed count, and SHA-256 of all packed rows.
-The first 1051 rows are deliberately empty. This is a correctness check only.
-PARITY thinkingmachines/Inkling-2-Small bfd EOS False 2624 1287 176 a311432f40310e06640d7b656f7a87ddcc6a704c0fd667d902c599777cf7de62
-PARITY thinkingmachines/Inkling-2-Small bfd_split EOS False 2624 1287 370 de7da5d5b2945da327d285f3b5f7655ab6fe31d4b0abf0990ad9500ae966ad04
-PARITY thinkingmachines/Inkling-2-Small wrapped EOS False 2624 1287 370 ecf5f1c48d3ebf9275de19cb5c5c07a72b711b39fe3ee45e20eea291bf90a5e9
-PARITY thinkingmachines/Inkling-2-Small bfd EOS True 2624 1287 185 ebf4defda8934364fb0d14650a60661157aad1f51c6069323e3dd8c937f0d46b
-PARITY thinkingmachines/Inkling-2-Small bfd_split EOS True 2624 1287 380 f7c5f7837ec16ad6a08b283483e7e7e2f7f8742c582e841ec91c90fd8389d26e
-PARITY thinkingmachines/Inkling-2-Small wrapped EOS True 2624 1287 380 0db8f751a5dc0c9ada74de9231b07e809141b8ffc0243fc550ad23974a65b085
-
-The broad suite ran again with one map worker to identify the missing asset.
-SKIPPED [4] tests/common/tokenizers.py:47: tokenizer zai-org/GLM-4.7-Flash is not in the local HF cache
-58 passed, 4 skipped, 18 warnings in 196.30s (0:03:16)
-
-All four skipped tests ran separately after loading their tokenizer and config files.
-Test dependency Qwen/Qwen3-0.6B c1899de289a04d12100db370d81485cdf75e47ca
-Test dependency zai-org/GLM-4.7-Flash 7dd20894a642a0aa287e9827cb1a1f7f91386b67
-4 passed, 17 warnings in 15.89s
-python -m pytest -p no:cacheprovider -q -rs -m cpu tests/cpu/data/test_preprocessing.py::test_a_chat_bake_is_held_to_the_closers_the_run_renders tests/cpu/data/test_preprocessing.py::test_a_chat_bake_predating_the_closer_record_is_refused_where_the_run_closes_a_turn_otherwise tests/cpu/data/test_preprocessing.py::test_a_text_bake_closes_no_turn_and_is_held_to_no_terminators tests/cpu/data/test_preprocessing.py::test_a_bake_of_another_vocabulary_size_is_refused --tb=short --disable-warnings
-
-Four convention tests needed extra tokenizers in the image. The fixed-date tests passed when run separately with both tokenizers cached.
-python -m pytest -m cpu tests/cpu/conventions/test_fixed_batch_date_pin.py
 Test dependency Qwen/Qwen3-0.6B c1899de289a04d12100db370d81485cdf75e47ca
 Test dependency unsloth/gpt-oss-20b-BF16 5a6fe4c0c1a86147cb9dc1bb99486e61d12a3c9e
-4 passed, 17 warnings in 18.89s
+Test dependency zai-org/GLM-4.7-Flash 7dd20894a642a0aa287e9827cb1a1f7f91386b67
+62 passed, 18 warnings in 209.47s (0:03:29)
+4 passed, 17 warnings in 18.03s
+805 passed, 38 warnings, 4277 subtests passed in 468.43s (0:07:48)
+44 passed, 164 warnings in 26.96s
+
+The parity script uses 5,492 synthetic documents. It compares the scalar tokenizer, masks and unchanged packer with the new code.
+Each line records a passing comparison, model, packing strategy, EOS setting, source count, kept rows, packed rows and SHA-256.
+PARITY thinkingmachines/Inkling-2-Small bfd EOS False 5492 1177 239 01aef6515b3f67825e9c1eab81c50a714cb90ccb73a4547e317e8985c49afd6d
+PARITY thinkingmachines/Inkling-2-Small bfd_split EOS False 5492 1177 497 3317727fa08f2910ad82c71179e16cf03b65700a5abc20323742ba8cf126db62
+PARITY thinkingmachines/Inkling-2-Small wrapped EOS False 5492 1177 497 e84e91be058742c41f1fdd0b38e50edd8267c350861c07176f288972e161efd3
+PARITY thinkingmachines/Inkling-2-Small bfd EOS True 5492 1177 247 7a2e873602bc2214e080bad16c5c4403e175370c0c00cb5ce7475c4fcc8159ee
+PARITY thinkingmachines/Inkling-2-Small bfd_split EOS True 5492 1177 506 88810b92bb277d7aeeebc79caa696bb49a1a16de912c0200d42423433472a141
+PARITY thinkingmachines/Inkling-2-Small wrapped EOS True 5492 1177 506 32b12c952f452eba3871c264cc1c367867bce9b81d59cc19fd64c3a188140cac
