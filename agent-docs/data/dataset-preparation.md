@@ -78,7 +78,8 @@ truncates each document to `--max_length` (reserving the last slot for the appen
 `--pack_sequences` is set. For packed raw text the map passes only nonempty token sequences
 to the packer in source order. It skips the temporary attention masks and filters before
 packing batches are formed. With a standard Hugging Face fast tokenizer in unpadded, untruncated
-mode, up to `num_proc` threads share the encoder and return the documents in source order.
+mode, up to `num_proc` threads share the encoder. Each thread builds an Arrow list array for its chunk while other
+threads encode. The map joins the arrays in document order.
 A custom encoding call or an active padding, truncation or dropout setting keeps the row-wise
 encoder. Direct calls to `tokenize_dataset` still return an attention mask. A nonempty string that encodes to no tokens survives if it gets an EOS.
 

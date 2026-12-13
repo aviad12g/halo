@@ -422,7 +422,7 @@ def test_shared_text_encoder_matches_scalar_ids_and_mask(append_eos):
     backend = Tokenizer(WordLevel({"<unk>": 0, "a": 1, "b": 2, "<end>": 3}, unk_token="<unk>"))
     backend.pre_tokenizer = Whitespace()
     tok = TokenizersBackend(tokenizer_object=backend, eos_token="<end>", unk_token="<unk>")
-    texts = [""] * 2050 + [None, "  ", "b", "a b", "界", "a " * 100, "<end>"] * 39
+    texts = [""] * 4101 + [None, "  ", "b", "a b", "界", "a " * 100, "<end>"] * 39
     cfg = PreprocessingConfig(
         model_name_or_path="fake/model",
         mode="text",
