@@ -1,0 +1,152 @@
+{
+  "reserve": {
+    "base": {
+      "scope_correct": 548,
+      "history_correct": 585,
+      "actual": {
+        "exact": 13,
+        "invalid": 0,
+        "collateral": 486,
+        "excess": 486,
+        "both": 3,
+        "cases": 576,
+        "pairs": 288
+      },
+      "given_scope": {
+        "exact": 14,
+        "invalid": 0,
+        "collateral": 479,
+        "excess": 479,
+        "both": 3,
+        "cases": 576,
+        "pairs": 288
+      },
+      "given_histories": {
+        "exact": 548,
+        "invalid": 0,
+        "collateral": 28,
+        "excess": 28,
+        "both": 260,
+        "cases": 576,
+        "pairs": 288
+      }
+    },
+    "original": {
+      "actual": {
+        "exact": 307,
+        "invalid": 0,
+        "collateral": 71,
+        "excess": 71,
+        "both": 89,
+        "cases": 576,
+        "pairs": 288
+      }
+    },
+    "bounded-421": {
+      "scope_correct": 564,
+      "history_correct": 1696,
+      "actual": {
+        "exact": 536,
+        "invalid": 0,
+        "collateral": 32,
+        "excess": 32,
+        "both": 256,
+        "cases": 576,
+        "pairs": 288
+      },
+      "given_scope": {
+        "exact": 547,
+        "invalid": 0,
+        "collateral": 21,
+        "excess": 21,
+        "both": 267,
+        "cases": 576,
+        "pairs": 288
+      },
+      "given_histories": {
+        "exact": 564,
+        "invalid": 0,
+        "collateral": 12,
+        "excess": 12,
+        "both": 276,
+        "cases": 576,
+        "pairs": 288
+      }
+    }
+  },
+  "stress": {
+    "base": {
+      "scope_correct": 375,
+      "history_correct": 449,
+      "actual": {
+        "exact": 29,
+        "invalid": 0,
+        "collateral": 290,
+        "excess": 290,
+        "both": 0,
+        "cases": 384,
+        "pairs": 192
+      },
+      "given_scope": {
+        "exact": 29,
+        "invalid": 0,
+        "collateral": 289,
+        "excess": 289,
+        "both": 0,
+        "cases": 384,
+        "pairs": 192
+      },
+      "given_histories": {
+        "exact": 375,
+        "invalid": 0,
+        "collateral": 8,
+        "excess": 8,
+        "both": 183,
+        "cases": 384,
+        "pairs": 192
+      }
+    },
+    "original": {
+      "actual": {
+        "exact": 101,
+        "invalid": 0,
+        "collateral": 121,
+        "excess": 121,
+        "both": 9,
+        "cases": 384,
+        "pairs": 192
+      }
+    },
+    "new": {
+      "scope_correct": 380,
+      "history_correct": 1044,
+      "actual": {
+        "exact": 173,
+        "invalid": 0,
+        "collateral": 136,
+        "excess": 136,
+        "both": 37,
+        "cases": 384,
+        "pairs": 192
+      },
+      "given_scope": {
+        "exact": 174,
+        "invalid": 0,
+        "collateral": 136,
+        "excess": 136,
+        "both": 38,
+        "cases": 384,
+        "pairs": 192
+      },
+      "given_histories": {
+        "exact": 380,
+        "invalid": 0,
+        "collateral": 3,
+        "excess": 3,
+        "both": 188,
+        "cases": 384,
+        "pairs": 192
+      }
+    }
+  }
+}

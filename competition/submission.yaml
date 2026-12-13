@@ -31,10 +31,10 @@ track: "ft-nemotron"
 partner_tracks: []
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: "Keep Their Edits"
+title: "Keep Their Edits · Separate scope from history"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "Use per-field choices from the visible edit history to train Nemotron to undo the requested assistant writes on a shared record while preserving other edits. A separate critic reviews both the teacher's curriculum and the student's mistakes. Replay verifies every demonstration and scores generated patches in pairs."
+description: "Teach a Nemotron adapter to infer which fields an undo request covers and which values survive removal of the assistant’s edits. A Qwen critic reviews teacher plans, demonstrations and wording. Replay checks every label and scores minimal patches in pairs. The experiment compares three training seeds and tests a separate set of longer histories."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -55,7 +55,7 @@ base_commit: "b9da225f323f6deb8153d9db6b7fc401abca8b73"
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: "python competition/undo/select_actions.py --model AviadCoh/keep-their-edits-nemotron"
+  command: "python competition/undo/evaluate_split.py --model AviadCoh/keep-their-edits-v2"
   config: "competition/undo/fields.yaml"
   gpus: 1           # GPUs it needs, 1 to 8, on one node
   hardware: "RTX 6000 PRO"
@@ -69,18 +69,18 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: "Paired selective undo success, both exact minimal JSON patches"
+  metric: "Selective undo success on paired records, both minimal patches exact"
   unit: "fraction"
-  baseline: 0.0
-  value: 0.24305555555555555
+  baseline: 0.010416666666666666
+  value: 0.8888888888888888
   repeats: 3
   seed: 421
-  conditions: "One rank-8 LoRA run per curriculum, training seed 421. Highest-logit letter among history-derived choices per field, inference batch 32, training batch 24. Evaluation seeds 4133, 5147 and 6151 generate 48 new pairs each, with the same cases for every model. All 144 pairs count. The seeds vary the test instances, not the training."
+  conditions: "Seed 421 is the released rank-8 adapter. The base and adapted student use identical split questions and highest-logit letter scoring in batches of 32. Training batch 24. Evaluation seeds 14923, 15551 and 16217 produce 96 distinct pairs each. All 288 count. Repeats vary the sampled cases. Additional training runs with seeds 725 and 951 and alternate curricula are separate controls."
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
-  points: [{"label": "test seed 4133", "baseline": 0.0, "value": 0.3125}, {"label": "test seed 5147", "baseline": 0.0, "value": 0.22916666666666666}, {"label": "test seed 6151", "baseline": 0.0, "value": 0.1875}]
+  points: [{"label": "evaluation seed 14923", "baseline": 0.010416666666666666, "value": 0.90625}, {"label": "evaluation seed 15551", "baseline": 0.0, "value": 0.8958333333333334}, {"label": "evaluation seed 16217", "baseline": 0.020833333333333332, "value": 0.8645833333333334}]
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -103,16 +103,16 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: "https://huggingface.co/AviadCoh/keep-their-edits-nemotron"
+  checkpoint: "https://huggingface.co/AviadCoh/keep-their-edits-v2"
                         # make it public for your final submission.
   recipe: "competition/undo/fields.yaml"
-  command: "bash competition/undo/run_fields.sh coached"
-  dataset: "https://huggingface.co/datasets/AviadCoh/keep-their-edits-data"
-  dataset_code: "competition/undo/field_actions.py"
+  command: "bash competition/undo/run_split.sh bounded 421"
+  dataset: "https://huggingface.co/datasets/AviadCoh/keep-their-edits-v2-data"
+  dataset_code: "competition/undo/split_decisions.py"
   generated_with: ["Hugging Face Jobs: Qwen/Qwen2.5-7B-Instruct", "Hugging Face Jobs: Qwen/Qwen3-4B-Instruct-2507", "Hugging Face Jobs: nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16"]
-  eval_command: "python competition/undo/select_actions.py --model AviadCoh/keep-their-edits-nemotron"
-  eval_data: "https://huggingface.co/datasets/AviadCoh/keep-their-edits-data/blob/main/transfer.jsonl"
-  post: "https://x.com/Aviad_coh/status/2132230359571997094"
+  eval_command: "python competition/undo/evaluate_split.py --model AviadCoh/keep-their-edits-v2"
+  eval_data: "https://huggingface.co/datasets/AviadCoh/keep-their-edits-v2-data/blob/main/reserve.jsonl"
+  post: "https://x.com/Aviad_coh/status/2132259045209985056"
                         # about what you fine-tuned with Halo, with a link to your writeup
 
 # ------------------------------------------------------------------------------------------------------------
@@ -150,17 +150,17 @@ final_review: true
 #      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
 #      for example trajectories.tar.gz.
 trajectories: []
-builds_on: ["White Circle Halo 1.3.1 https://github.com/whitecircle/halo/tree/b9da225f323f6deb8153d9db6b7fc401abca8b73", "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16/tree/dfaf35de3e30f1867dd8dbc38a7fc9fb52d3914f", "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/tree/a09a35458c702b33eeacc393d103063234e8bc28", "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507/tree/cdbee75f17c01a7cc42f958dc650907174af0554"]
-writeup: "https://huggingface.co/spaces/AviadCoh/keep-their-edits"
+builds_on: ["White Circle Halo 1.3.1 https://github.com/whitecircle/halo/tree/b9da225f323f6deb8153d9db6b7fc401abca8b73", "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16/tree/dfaf35de3e30f1867dd8dbc38a7fc9fb52d3914f", "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/tree/a09a35458c702b33eeacc393d103063234e8bc28", "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507/tree/cdbee75f17c01a7cc42f958dc650907174af0554", "Earlier experiment https://huggingface.co/spaces/AviadCoh/keep-their-edits", "Earlier checkpoint https://huggingface.co/AviadCoh/keep-their-edits-nemotron", "Earlier data https://huggingface.co/datasets/AviadCoh/keep-their-edits-data"]
+writeup: "https://huggingface.co/spaces/AviadCoh/keep-their-edits-v2"
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: ["competition/undo/evidence/reproduction.txt", "competition/undo/evidence/proof", "competition/undo/evidence/fields/proof", "competition/undo/evidence/pilot.json", "competition/undo/evidence/plans.json", "competition/undo/evidence/demonstrations.json", "competition/undo/evidence/revisions.json", "competition/undo/evidence/results.json"]
+artifacts: ["competition/undo/evidence/public-replay.txt", "competition/undo/evidence/data-shas.json", "competition/undo/evidence/split-result.json", "competition/undo/evidence/split", "competition/undo/evidence/diagnosis.json", "competition/undo/evidence/review-rule.json", "competition/undo/evidence/stress", "competition/undo/evidence/followup-result.json", "competition/undo/evidence/followup", "competition/undo/evidence/focus-result.json", "competition/undo/evidence/focus", "competition/undo/evidence/scope-result.json", "competition/undo/evidence/scope", "competition/undo/evidence/wording.json", "competition/undo/evidence/wording-revised.json", "competition/undo/evidence/approved.json", "competition/undo/evidence/reproduction.txt", "competition/undo/evidence/proof", "competition/undo/evidence/fields/proof", "competition/undo/evidence/pilot.json", "competition/undo/evidence/plans.json", "competition/undo/evidence/demonstrations.json", "competition/undo/evidence/revisions.json", "competition/undo/evidence/results.json"]
 agents: [{"name": "Codex", "model": "GPT-6"}]
-notes: "Replace --model with the base Hub ID for the baseline. Omit --seed for the complete three-seed report or pass --seed N once to generate a fresh sample. Raw predictions for all four conditions and per-skill breakdowns are in evidence. No user conversations."
-limitations: "Short synthetic absolute assignments with a fixed history format and one training run per plan. The teacher saw a replayed target state on revisions. The student did not. The curriculum comparison cannot isolate the critic's role in repairing demonstrations."
+notes: "Omit --model to evaluate the base. Raw predictions and label choices for all split-interface runs are included. Add --seed N to draw new pairs. The submitted recipe uses a three-to-one blend of direct and coached allocations with revised wording. The release seed stayed fixed through the follow-up controls. All data are synthetic."
+limitations: "The interface uses structured absolute assignments, explicit authors, literal field names and finite action menus. Teacher retries see the target state. The design cannot attribute the improvement to the critic alone. The longer four-field challenge is a separate stress test."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
-extra: {"model": "nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16", "training_seed": "421", "evaluation_seeds": "4133, 5147, 6151", "branch": "keep-their-edits", "baseline_eval": "python competition/undo/select_actions.py --model nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16", "unit_of_analysis": "One pair requires two correct minimal patches."}
+extra: {"model": "nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16", "training_seed": "421", "evaluation_seeds": "14923, 15551, 16217", "branch": "keep-their-edits", "baseline_eval": "python competition/undo/evaluate_split.py", "unit_of_analysis": "One pair requires two correct minimal patches.", "control_training_seeds": "421, 725, 951", "deployment": "bounded-421"}

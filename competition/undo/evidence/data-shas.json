@@ -1,0 +1,66 @@
+{
+  "field-direct.jsonl": {
+    "sha256": "dce3f6252b3b044ee1d57849f3fe742c0763a7512c79f603af6beed850a85a4b",
+    "count": 6144
+  },
+  "field-coached.jsonl": {
+    "sha256": "a25a10908491739c9aa88b9229be4bb6ff97a41d343332062c022532e26c80d5",
+    "count": 6144
+  },
+  "field-bounded.jsonl": {
+    "sha256": "50e2317ea17c62212e420c345035042528c4916059a93659edf268a2f7d3829d",
+    "count": 6144
+  },
+  "wording-fixed.jsonl": {
+    "sha256": "423d13537e11f08149491f25dd7c3a731347c0e11c6c4ec921cf4938148d74f2",
+    "count": 6144
+  },
+  "wording-draft.jsonl": {
+    "sha256": "4745c2d6e01db3a9fd8fa97c64bb5f2ffbd2c8393de40af3b171910275920681",
+    "count": 6144
+  },
+  "wording-revised.jsonl": {
+    "sha256": "e9ff4b16e8b99a7c1ef1179cf938f1736fb0081a88871828a8ae41c05efee087",
+    "count": 6144
+  },
+  "split-direct.jsonl": {
+    "sha256": "a8f571e696bbf06776b0c9c4306a355c802cfc4205613a1f93ad9f63a9eea986",
+    "count": 8192
+  },
+  "split-bounded.jsonl": {
+    "sha256": "859e853ad89eb26bad4bb1fbed650b371977cb462c685523fe74e3aee519f6b0",
+    "count": 8192
+  },
+  "split-mixdraft.jsonl": {
+    "sha256": "4191759a6f4994bbf1e43fef644135c4227beaf828e100ad89d8aaf532985da6",
+    "count": 8192
+  },
+  "split-directrevised.jsonl": {
+    "sha256": "5bba322637af160fbeecd5fa80cde013357d313e36d82af817f49db09346a8f1",
+    "count": 8192
+  },
+  "split-directfixed.jsonl": {
+    "sha256": "56d388cb83f1e39420326bd0669feea71a7b501cd9934cf0a21e2703dc0d24f6",
+    "count": 8192
+  },
+  "split-mixfixed.jsonl": {
+    "sha256": "1290fbbef000554dc495552d452fb89f75e8d5915eeff85b48bc2767f6074518",
+    "count": 8192
+  },
+  "audit.jsonl": {
+    "sha256": "adec275310f0207f38f3c948865d32954915472061802988afab8d57953647e6",
+    "count": 576
+  },
+  "review.jsonl": {
+    "sha256": "bb7833a07dfe5519dc54c36bdea296c2744e4cafcdd96829624d79e897184711",
+    "count": 576
+  },
+  "reserve.jsonl": {
+    "sha256": "39dc73364cfff48d2d6eca80f62ea648c7182d7cf56456e1bebee680e566c21e",
+    "count": 576
+  },
+  "stress.jsonl": {
+    "sha256": "b02bd91e2b580f15da0e5b3f94d2e65e0db20b34e56204bae99b8edccb50cd2c",
+    "count": 384
+  }
+}

@@ -1,33 +1,38 @@
-# Keep Their Edits
+# Keep Their Edits · Separate scope from history
+
+## Track
 
 - Track: ft-nemotron
 - Model: nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16
+- Best-use tracks: none
 - Team lead: @aviad12g
-- Public branch: keep-their-edits
+- Branch of the public fork that holds the final code: keep-their-edits
 
-## What changed
+## What changed and why
 
-A user wants the assistant's changes undone while preserving other editors' work. The assistant selects a prior value or leaves each field alone. The evaluator combines those actions into a minimal patch. Qwen2.5 planned lessons and proposed demonstrations. Qwen3 reviewed the teaching plan and Nemotron's mistakes on separate diagnostic records. The teacher could consult replay on failed attempts. A simulator verified every label. Halo trained a rank-8 attention adapter with supervised fine-tuning.
+A shared record can have the same current state and two different correct undo actions. I trained one rank-8 adapter to decide which fields the request covers and which value would survive in each field. A fixed function combines the predicted letters into a patch. Qwen2.5-7B-Instruct proposed demonstrations and lesson plans. Qwen3-4B-Instruct-2507 reviewed errors and request wording. Replay verified all patches and supplied missing history labels.
 
 ## Result
 
-The base solved 0 of 144 held-out pairs. The coached student solved 35 of 144. Both records in a pair have the same current state but different correct actions. Both patches must be exactly right. The initial lesson plan scored 39 and planning from student errors directly scored 46. The extra curriculum critique did not improve the overall score here. Each evaluation used one RTX PRO 6000 and the same three seeds. The [writeup](https://huggingface.co/spaces/AviadCoh/keep-their-edits) includes both controls, errors, platform details and an interactive example.
+On the same 288 new pairs the base solved **3**, the previous adapter with its original interface solved **89** and the submitted system solved **256**. Both minimal patches must be exact. The submitted adapter changed a protected value in 32 of 576 records. Across three training seeds the blended plan solved 256, 231 and 254 pairs. Direct feedback with draft wording solved 246, 246 and 244. This gives little evidence for a consistent critic advantage.
 
-## Reproduction
+The submitted adapter solved 37/192 pairs with longer histories and four fields. See the [interactive writeup](https://huggingface.co/spaces/AviadCoh/keep-their-edits-v2) for all controls, a failed exception, limitations and sources. The full [prediction files and independent replay](undo/evidence) are included.
 
-Run these commands from the repository root in the Halo 1.3.1 Blackwell image.
+## How to reproduce
+
+From the repository root in the Halo 1.3.1 Blackwell image, evaluate the base and submitted model, then retrain from scratch in a fresh container on one RTX PRO 6000.
 
 ```bash
-python competition/undo/select_actions.py --model nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16
-python competition/undo/select_actions.py --model AviadCoh/keep-their-edits-nemotron
-bash competition/undo/run_fields.sh coached
+python competition/undo/evaluate_split.py
+python competition/undo/evaluate_split.py --model AviadCoh/keep-their-edits-v2
+bash competition/undo/run_split.sh bounded 421
 ```
 
-Use a fresh container per training run. The training command regenerates the frozen dataset and evaluates the resulting adapter. See [the recorded evidence](undo/evidence) and [dataset](https://huggingface.co/datasets/AviadCoh/keep-their-edits-data).
+The training command regenerates the [dataset](https://huggingface.co/datasets/AviadCoh/keep-their-edits-v2-data). Run `python competition/undo/compare_plans.py split` to check recorded predictions without a GPU.
 
 ## Sources and limits
 
-White Circle Halo, NVIDIA Nemotron 3 Nano, Qwen2.5-7B-Instruct and Qwen3-4B-Instruct-2507 are pinned in the manifest. All records are synthetic. Testing covers short absolute edits on new schemas, with one training run per curriculum. The model has no live app access. The earlier free-form JSON pilot used different domains and failed frequently. Both experiments are reported.
+The manifest pins Halo, NVIDIA Nemotron and the two Qwen models. All examples are synthetic. The method assumes known authors, absolute assignments and named fields. The simulator shows the target state to the teacher on revisions. The student sees only visible history and requests at evaluation.
 
 ## Acknowledgment
 

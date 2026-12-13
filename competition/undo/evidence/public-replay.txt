@@ -1,0 +1,45 @@
+NVIDIA RTX PRO 6000 Blackwell Server Edition, 97312 MiB
+All checks passed!
+Ran 10 tests in 2.964s
+OK
+ASSET original d2be923c382264bb5a9e4f1eec0665281abad91f adapter_model.safetensors 9e2300916d87b2aee14c258c786cfad03a7ca456da845e865ac1baa830f4bb52
+ASSET original d2be923c382264bb5a9e4f1eec0665281abad91f adapter_config.json f653f9e5f5999f2c53248f1047ac5c9aa279d6a59c61da0d2ea6004cef2195eb
+ASSET new c11c6ababd1569d19f6ac973eb1c27afe9153df9 adapter_model.safetensors 5a31ec4c620cde2aa55b48ead7a3c80ac0031636becdd5a8858075024f3496cc
+ASSET new c11c6ababd1569d19f6ac973eb1c27afe9153df9 adapter_config.json 2bde8652f13783806183bfb97efbd5b436bcca732c75ef18abb168a5c33f83d7
+859e853ad89eb26bad4bb1fbed650b371977cb462c685523fe74e3aee519f6b0  /tmp/keep-edits/train.jsonl
+PRIMARY base
+RESULT 14923 {"both":1,"cases":192,"collateral":160,"exact":7,"excess":160,"invalid":0,"pairs":96}
+RESULT 15551 {"both":0,"cases":192,"collateral":161,"exact":2,"excess":161,"invalid":0,"pairs":96}
+RESULT 16217 {"both":2,"cases":192,"collateral":165,"exact":4,"excess":165,"invalid":0,"pairs":96}
+PAIRED 3 / 288
+DURATION base 59
+98e237725aba9f7b43325cc9da60ce55b8f794cf4b46a9e3d7e0fd971b61fdc1  /tmp/verify-model/base/14923.json
+bc03b98cc0e908901c748a6e65afa1197681a17d2a2d3c8ebe67e58db626b9d3  /tmp/verify-model/base/15551.json
+c5f9fafe0699171109b063bc2bf58698c37d697ea3c9982dc484208d8004f9ee  /tmp/verify-model/base/16217.json
+a0dc512bf851d61237501ce2a03db78958c800c62bccb5f95713b572f6b4cd39  /tmp/verify-model/base/actions-14923.json
+c5f40c7356068b0ded593ab090180307f7c75d915b95ee33b19bf566b6b61893  /tmp/verify-model/base/actions-15551.json
+d4c0ca2066f13c70760bd29d5936bff67b8cf73d98a66fe89a64b3b747b19f13  /tmp/verify-model/base/actions-16217.json
+PRIMARY new
+RESULT 14923 {"both":87,"cases":192,"collateral":6,"exact":183,"excess":6,"invalid":0,"pairs":96}
+RESULT 15551 {"both":86,"cases":192,"collateral":10,"exact":179,"excess":10,"invalid":0,"pairs":96}
+RESULT 16217 {"both":83,"cases":192,"collateral":16,"exact":174,"excess":16,"invalid":0,"pairs":96}
+PAIRED 256 / 288
+DURATION new 51
+e1931f6fd12fc7b7f5c5285490312411e952d2d7d517bd1e165683556d7cd261  /tmp/verify-model/new/14923.json
+9c92eeb4908ffe85fdafd862bec355e013fa06fa50717352bc550ec00e177555  /tmp/verify-model/new/15551.json
+31b10034d90a3f412a9e1e13047bea22295ac00c99e1b7f4051bb2d3eae5aa17  /tmp/verify-model/new/16217.json
+8cb0737464919b030585271455e14f7bda85a681583e10856ec6bd2e328ca644  /tmp/verify-model/new/actions-14923.json
+ebb5c531c9a67b18401ebddab26e7662a0b69182790822bbc82e529eef842458  /tmp/verify-model/new/actions-15551.json
+9c48205f04ac529975715de82d87a9e3679955be02be4d4bebd7e1786f5d5666  /tmp/verify-model/new/actions-16217.json
+CHALLENGE base
+STRESS 17903 {"both":0,"cases":128,"collateral":102,"exact":6,"excess":102,"invalid":0,"pairs":64}
+STRESS 18121 {"both":0,"cases":128,"collateral":95,"exact":10,"excess":95,"invalid":0,"pairs":64}
+STRESS 19333 {"both":0,"cases":128,"collateral":93,"exact":13,"excess":93,"invalid":0,"pairs":64}
+CHALLENGE original
+STRESS 17903 {"both":4,"cases":128,"collateral":29,"exact":42,"excess":29,"invalid":0,"pairs":64}
+STRESS 18121 {"both":3,"cases":128,"collateral":47,"exact":31,"excess":47,"invalid":0,"pairs":64}
+STRESS 19333 {"both":2,"cases":128,"collateral":45,"exact":28,"excess":45,"invalid":0,"pairs":64}
+CHALLENGE new
+STRESS 17903 {"both":15,"cases":128,"collateral":44,"exact":61,"excess":44,"invalid":0,"pairs":64}
+STRESS 18121 {"both":11,"cases":128,"collateral":47,"exact":56,"excess":47,"invalid":0,"pairs":64}
+STRESS 19333 {"both":11,"cases":128,"collateral":45,"exact":56,"excess":45,"invalid":0,"pairs":64}

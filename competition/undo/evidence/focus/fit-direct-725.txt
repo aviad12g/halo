@@ -1,0 +1,34 @@
+{'loss': '10.53', 'grad_norm': '1.883', 'learning_rate': '0', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 192, 'num_attended_tokens_seen': '2431', 'mean_token_accuracy': '0.276', 'epoch': '0.003906'}
+{'loss': '10.33', 'grad_norm': '5', 'learning_rate': '9.994e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1920, 'num_attended_tokens_seen': '2.477e+04', 'mean_token_accuracy': '0.2755', 'epoch': '0.03906'}
+{'loss': '8.451', 'grad_norm': '8.625', 'learning_rate': '9.923e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 3840, 'num_attended_tokens_seen': '4.96e+04', 'mean_token_accuracy': '0.2797', 'epoch': '0.07812'}
+{'loss': '5.596', 'grad_norm': '5.844', 'learning_rate': '9.776e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 5760, 'num_attended_tokens_seen': '7.424e+04', 'mean_token_accuracy': '0.4641', 'epoch': '0.1172'}
+{'loss': '3.715', 'grad_norm': '7.781', 'learning_rate': '9.554e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 7680, 'num_attended_tokens_seen': '9.912e+04', 'mean_token_accuracy': '0.5693', 'epoch': '0.1562'}
+{'loss': '2.08', 'grad_norm': '5.031', 'learning_rate': '9.261e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 9600, 'num_attended_tokens_seen': '1.237e+05', 'mean_token_accuracy': '0.6693', 'epoch': '0.1953'}
+{'loss': '1.126', 'grad_norm': '2.172', 'learning_rate': '8.901e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 11520, 'num_attended_tokens_seen': '1.485e+05', 'mean_token_accuracy': '0.8276', 'epoch': '0.2344'}
+{'loss': '0.8513', 'grad_norm': '1.805', 'learning_rate': '8.48e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 13440, 'num_attended_tokens_seen': '1.734e+05', 'mean_token_accuracy': '0.837', 'epoch': '0.2734'}
+{'loss': '0.7224', 'grad_norm': '1.164', 'learning_rate': '8.004e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 15360, 'num_attended_tokens_seen': '1.983e+05', 'mean_token_accuracy': '0.8453', 'epoch': '0.3125'}
+{'loss': '0.6243', 'grad_norm': '1.516', 'learning_rate': '7.482e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 17280, 'num_attended_tokens_seen': '2.233e+05', 'mean_token_accuracy': '0.8578', 'epoch': '0.3516'}
+{'loss': '0.568', 'grad_norm': '1.906', 'learning_rate': '6.921e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 19200, 'num_attended_tokens_seen': '2.481e+05', 'mean_token_accuracy': '0.8646', 'epoch': '0.3906'}
+{'loss': '0.5311', 'grad_norm': '1.914', 'learning_rate': '6.329e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 21120, 'num_attended_tokens_seen': '2.729e+05', 'mean_token_accuracy': '0.8609', 'epoch': '0.4297'}
+{'loss': '0.5083', 'grad_norm': '2.516', 'learning_rate': '5.717e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 23040, 'num_attended_tokens_seen': '2.979e+05', 'mean_token_accuracy': '0.8766', 'epoch': '0.4688'}
+{'loss': '0.4841', 'grad_norm': '1.906', 'learning_rate': '5.094e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 24960, 'num_attended_tokens_seen': '3.226e+05', 'mean_token_accuracy': '0.924', 'epoch': '0.5078'}
+{'loss': '0.4547', 'grad_norm': '1.141', 'learning_rate': '4.469e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 26880, 'num_attended_tokens_seen': '3.472e+05', 'mean_token_accuracy': '0.9349', 'epoch': '0.5469'}
+{'loss': '0.4362', 'grad_norm': '2.125', 'learning_rate': '3.853e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 28800, 'num_attended_tokens_seen': '3.72e+05', 'mean_token_accuracy': '0.9896', 'epoch': '0.5859'}
+{'loss': '0.409', 'grad_norm': '1.57', 'learning_rate': '3.254e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 30720, 'num_attended_tokens_seen': '3.969e+05', 'mean_token_accuracy': '0.9974', 'epoch': '0.625'}
+{'loss': '0.3951', 'grad_norm': '1.805', 'learning_rate': '2.683e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 32640, 'num_attended_tokens_seen': '4.218e+05', 'mean_token_accuracy': '0.9964', 'epoch': '0.6641'}
+{'loss': '0.3788', 'grad_norm': '1.672', 'learning_rate': '2.148e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 34560, 'num_attended_tokens_seen': '4.467e+05', 'mean_token_accuracy': '0.9979', 'epoch': '0.7031'}
+{'loss': '0.3753', 'grad_norm': '0.4707', 'learning_rate': '1.657e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 36480, 'num_attended_tokens_seen': '4.716e+05', 'mean_token_accuracy': '0.9953', 'epoch': '0.7422'}
+{'loss': '0.3658', 'grad_norm': '1.258', 'learning_rate': '1.219e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 38400, 'num_attended_tokens_seen': '4.966e+05', 'mean_token_accuracy': '0.9969', 'epoch': '0.7812'}
+{'loss': '0.3581', 'grad_norm': '0.668', 'learning_rate': '8.405e-06', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 40320, 'num_attended_tokens_seen': '5.214e+05', 'mean_token_accuracy': '0.9995', 'epoch': '0.8203'}
+{'loss': '0.3598', 'grad_norm': '0.5391', 'learning_rate': '5.266e-06', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 42240, 'num_attended_tokens_seen': '5.463e+05', 'mean_token_accuracy': '0.9964', 'epoch': '0.8594'}
+{'loss': '0.3517', 'grad_norm': '1.797', 'learning_rate': '2.828e-06', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 44160, 'num_attended_tokens_seen': '5.711e+05', 'mean_token_accuracy': '0.9984', 'epoch': '0.8984'}
+{'loss': '0.3516', 'grad_norm': '0.3828', 'learning_rate': '1.128e-06', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 46080, 'num_attended_tokens_seen': '5.959e+05', 'mean_token_accuracy': '0.9974', 'epoch': '0.9375'}
+{'loss': '0.3547', 'grad_norm': '1.305', 'learning_rate': '1.918e-07', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 48000, 'num_attended_tokens_seen': '6.207e+05', 'mean_token_accuracy': '0.9948', 'epoch': '0.9766'}
+{'train_runtime': '194.3', 'train_samples_per_second': '31.62', 'train_steps_per_second': '1.317', 'train_loss': '1.578', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 49152, 'num_attended_tokens_seen': '6.355e+05', 'mean_token_accuracy': '0.9983', 'epoch': '1'}
+RESULT 7919 {"both":45,"cases":192,"collateral":14,"exact":112,"excess":14,"invalid":0,"pairs":96}
+RESULT 8837 {"both":56,"cases":192,"collateral":14,"exact":133,"excess":14,"invalid":0,"pairs":96}
+RESULT 9781 {"both":52,"cases":192,"collateral":12,"exact":130,"excess":12,"invalid":0,"pairs":96}
+RESULT 4133 {"both":22,"cases":96,"collateral":11,"exact":62,"excess":11,"invalid":0,"pairs":48}
+RESULT 5147 {"both":28,"cases":96,"collateral":10,"exact":69,"excess":10,"invalid":0,"pairs":48}
+RESULT 6151 {"both":21,"cases":96,"collateral":15,"exact":58,"excess":15,"invalid":0,"pairs":48}
+PAIRED 153 / 288

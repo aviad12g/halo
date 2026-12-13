@@ -1,0 +1,7 @@
+RESULT 14923 {"both":30,"cases":192,"collateral":22,"exact":102,"excess":22,"invalid":0,"pairs":96}
+RESULT 15551 {"both":25,"cases":192,"collateral":26,"exact":96,"excess":26,"invalid":0,"pairs":96}
+RESULT 16217 {"both":34,"cases":192,"collateral":23,"exact":109,"excess":23,"invalid":0,"pairs":96}
+RESULT 7919 {"both":26,"cases":192,"collateral":52,"exact":90,"excess":52,"invalid":0,"pairs":96}
+RESULT 8837 {"both":24,"cases":192,"collateral":55,"exact":92,"excess":55,"invalid":0,"pairs":96}
+RESULT 9781 {"both":30,"cases":192,"collateral":48,"exact":99,"excess":48,"invalid":0,"pairs":96}
+PAIRED 89 / 288

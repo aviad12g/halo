@@ -1,0 +1,1574 @@
+{
+  "primary": {
+    "base": {
+      "total": {
+        "exact": 13,
+        "invalid": 0,
+        "collateral": 486,
+        "excess": 486,
+        "both": 3,
+        "cases": 576,
+        "pairs": 288
+      },
+      "by_seed": {
+        "14923": {
+          "exact": 7,
+          "invalid": 0,
+          "collateral": 160,
+          "excess": 160,
+          "both": 1,
+          "cases": 192,
+          "pairs": 96
+        },
+        "15551": {
+          "exact": 2,
+          "invalid": 0,
+          "collateral": 161,
+          "excess": 161,
+          "both": 0,
+          "cases": 192,
+          "pairs": 96
+        },
+        "16217": {
+          "exact": 4,
+          "invalid": 0,
+          "collateral": 165,
+          "excess": 165,
+          "both": 2,
+          "cases": 192,
+          "pairs": 96
+        }
+      },
+      "by_skill": {
+        "owner": {
+          "exact": 1,
+          "invalid": 0,
+          "collateral": 91,
+          "excess": 91,
+          "both": 0,
+          "cases": 96,
+          "pairs": 48
+        },
+        "later": {
+          "exact": 2,
+          "invalid": 0,
+          "collateral": 92,
+          "excess": 92,
+          "both": 0,
+          "cases": 96,
+          "pairs": 48
+        },
+        "earlier": {
+          "exact": 2,
+          "invalid": 0,
+          "collateral": 72,
+          "excess": 72,
+          "both": 0,
+          "cases": 96,
+          "pairs": 48
+        },
+        "repeat": {
+          "exact": 0,
+          "invalid": 0,
+          "collateral": 76,
+          "excess": 76,
+          "both": 0,
+          "cases": 96,
+          "pairs": 48
+        },
+        "only": {
+          "exact": 8,
+          "invalid": 0,
+          "collateral": 70,
+          "excess": 70,
+          "both": 3,
+          "cases": 96,
+          "pairs": 48
+        },
+        "except": {
+          "exact": 0,
+          "invalid": 0,
+          "collateral": 85,
+          "excess": 85,
+          "both": 0,
+          "cases": 96,
+          "pairs": 48
+        }
+      },
+      "gained_vs_original": 0,
+      "lost_vs_original": 86
+    },
+    "original": {
+      "total": {
+        "exact": 307,
+        "invalid": 0,
+        "collateral": 71,
+        "excess": 71,
+        "both": 89,
+        "cases": 576,
+        "pairs": 288
+      },
+      "by_seed": {
+        "14923": {
+          "exact": 102,
+          "invalid": 0,
+          "collateral": 22,
+          "excess": 22,
+          "both": 30,
+          "cases": 192,
+          "pairs": 96
+        },
+        "15551": {
+          "exact": 96,
+          "invalid": 0,
+          "collateral": 26,
+          "excess": 26,
+          "both": 25,
+          "cases": 192,
+          "pairs": 96
+        },
+        "16217": {
+          "exact": 109,
+          "invalid": 0,
+          "collateral": 23,
+          "excess": 23,
+          "both": 34,
+          "cases": 192,
+          "pairs": 96
+        }
+      },
+      "by_skill": {
+        "owner": {
+          "exact": 76,
+          "invalid": 0,
+          "collateral": 14,
+          "excess": 14,
+          "both": 30,
+          "cases": 96,
+          "pairs": 48
+        },
+        "later": {
+          "exact": 10,
+          "invalid": 0,
+          "collateral": 37,
+          "excess": 37,
+          "both": 0,
+          "cases": 96,
+          "pairs": 48
+        },
+        "earlier": {
+          "exact": 32,
+          "invalid": 0,
+          "collateral": 2,
+          "excess": 2,
+          "both": 0,
+          "cases": 96,
+          "pairs": 48
+        },
+        "repeat": {
+          "exact": 51,
+          "invalid": 0,
+          "collateral": 1,
+          "excess": 1,
+          "both": 9,
+          "cases": 96,
+          "pairs": 48
+        },
+        "only": {
+          "exact": 79,
+          "invalid": 0,
+          "collateral": 9,
+          "excess": 9,
+          "both": 32,
+          "cases": 96,
+          "pairs": 48
+        },
+        "except": {
+          "exact": 59,
+          "invalid": 0,
+          "collateral": 8,
+          "excess": 8,
+          "both": 18,
+          "cases": 96,
+          "pairs": 48
+        }
+      },
+      "gained_vs_original": 0,
+      "lost_vs_original": 0
+    },
+    "bounded-421": {
+      "total": {
+        "exact": 536,
+        "invalid": 0,
+        "collateral": 32,
+        "excess": 32,
+        "both": 256,
+        "cases": 576,
+        "pairs": 288
+      },
+      "by_seed": {
+        "14923": {
+          "exact": 183,
+          "invalid": 0,
+          "collateral": 6,
+          "excess": 6,
+          "both": 87,
+          "cases": 192,
+          "pairs": 96
+        },
+        "15551": {
+          "exact": 179,
+          "invalid": 0,
+          "collateral": 10,
+          "excess": 10,
+          "both": 86,
+          "cases": 192,
+          "pairs": 96
+        },
+        "16217": {
+          "exact": 174,
+          "invalid": 0,
+          "collateral": 16,
+          "excess": 16,
+          "both": 83,
+          "cases": 192,
+          "pairs": 96
+        }
+      },
+      "by_skill": {
+        "owner": {
+          "exact": 92,
+          "invalid": 0,
+          "collateral": 4,
+          "excess": 4,
+          "both": 45,
+          "cases": 96,
+          "pairs": 48
+        },
+        "later": {
+          "exact": 90,
+          "invalid": 0,
+          "collateral": 5,
+          "excess": 5,
+          "both": 44,
+          "cases": 96,
+          "pairs": 48
+        },
+        "earlier": {
+          "exact": 93,
+          "invalid": 0,
+          "collateral": 0,
+          "excess": 0,
+          "both": 45,
+          "cases": 96,
+          "pairs": 48
+        },
+        "repeat": {
+          "exact": 90,
+          "invalid": 0,
+          "collateral": 2,
+          "excess": 2,
+          "both": 43,
+          "cases": 96,
+          "pairs": 48
+        },
+        "only": {
+          "exact": 94,
+          "invalid": 0,
+          "collateral": 2,
+          "excess": 2,
+          "both": 46,
+          "cases": 96,
+          "pairs": 48
+        },
+        "except": {
+          "exact": 77,
+          "invalid": 0,
+          "collateral": 19,
+          "excess": 19,
+          "both": 33,
+          "cases": 96,
+          "pairs": 48
+        }
+      },
+      "gained_vs_original": 180,
+      "lost_vs_original": 13
+    },
+    "bounded-725": {
+      "total": {
+        "exact": 498,
+        "invalid": 0,
+        "collateral": 67,
+        "excess": 67,
+        "both": 231,
+        "cases": 576,
+        "pairs": 288
+      },
+      "by_seed": {
+        "14923": {
+          "exact": 171,
+          "invalid": 0,
+          "collateral": 19,
+          "excess": 19,
+          "both": 80,
+          "cases": 192,
+          "pairs": 96
+        },
+        "15551": {
+          "exact": 165,
+          "invalid": 0,
+          "collateral": 21,
+          "excess": 21,
+          "both": 77,
+          "cases": 192,
+          "pairs": 96
+        },
+        "16217": {
+          "exact": 162,
+          "invalid": 0,
+          "collateral": 27,
+          "excess": 27,
+          "both": 74,
+          "cases": 192,
+          "pairs": 96
+        }
+      },
+      "by_skill": {
+        "owner": {
+          "exact": 83,
+          "invalid": 0,
+          "collateral": 13,
+          "excess": 13,
+          "both": 39,
+          "cases": 96,
+          "pairs": 48
+        },
+        "later": {
+          "exact": 80,
+          "invalid": 0,
+          "collateral": 14,
+          "excess": 14,
+          "both": 36,
+          "cases": 96,
+          "pairs": 48
+        },
+        "earlier": {
+          "exact": 82,
+          "invalid": 0,
+          "collateral": 8,
+          "excess": 8,
+          "both": 38,
+          "cases": 96,
+          "pairs": 48
+        },
+        "repeat": {
+          "exact": 87,
+          "invalid": 0,
+          "collateral": 6,
+          "excess": 6,
+          "both": 42,
+          "cases": 96,
+          "pairs": 48
+        },
+        "only": {
+          "exact": 87,
+          "invalid": 0,
+          "collateral": 9,
+          "excess": 9,
+          "both": 41,
+          "cases": 96,
+          "pairs": 48
+        },
+        "except": {
+          "exact": 79,
+          "invalid": 0,
+          "collateral": 17,
+          "excess": 17,
+          "both": 35,
+          "cases": 96,
+          "pairs": 48
+        }
+      },
+      "gained_vs_original": 156,
+      "lost_vs_original": 14
+    },
+    "bounded-951": {
+      "total": {
+        "exact": 536,
+        "invalid": 0,
+        "collateral": 33,
+        "excess": 33,
+        "both": 254,
+        "cases": 576,
+        "pairs": 288
+      },
+      "by_seed": {
+        "14923": {
+          "exact": 184,
+          "invalid": 0,
+          "collateral": 7,
+          "excess": 7,
+          "both": 88,
+          "cases": 192,
+          "pairs": 96
+        },
+        "15551": {
+          "exact": 179,
+          "invalid": 0,
+          "collateral": 9,
+          "excess": 9,
+          "both": 85,
+          "cases": 192,
+          "pairs": 96
+        },
+        "16217": {
+          "exact": 173,
+          "invalid": 0,
+          "collateral": 17,
+          "excess": 17,
+          "both": 81,
+          "cases": 192,
+          "pairs": 96
+        }
+      },
+      "by_skill": {
+        "owner": {
+          "exact": 92,
+          "invalid": 0,
+          "collateral": 4,
+          "excess": 4,
+          "both": 45,
+          "cases": 96,
+          "pairs": 48
+        },
+        "later": {
+          "exact": 86,
+          "invalid": 0,
+          "collateral": 9,
+          "excess": 9,
+          "both": 40,
+          "cases": 96,
+          "pairs": 48
+        },
+        "earlier": {
+          "exact": 93,
+          "invalid": 0,
+          "collateral": 0,
+          "excess": 0,
+          "both": 45,
+          "cases": 96,
+          "pairs": 48
+        },
+        "repeat": {
+          "exact": 91,
+          "invalid": 0,
+          "collateral": 2,
+          "excess": 2,
+          "both": 44,
+          "cases": 96,
+          "pairs": 48
+        },
+        "only": {
+          "exact": 94,
+          "invalid": 0,
+          "collateral": 2,
+          "excess": 2,
+          "both": 46,
+          "cases": 96,
+          "pairs": 48
+        },
+        "except": {
+          "exact": 80,
+          "invalid": 0,
+          "collateral": 16,
+          "excess": 16,
+          "both": 34,
+          "cases": 96,
+          "pairs": 48
+        }
+      },
+      "gained_vs_original": 176,
+      "lost_vs_original": 11
+    },
+    "direct-421": {
+      "total": {
+        "exact": 527,
+        "invalid": 0,
+        "collateral": 35,
+        "excess": 35,
+        "both": 246,
+        "cases": 576,
+        "pairs": 288
+      },
+      "by_seed": {
+        "14923": {
+          "exact": 182,
+          "invalid": 0,
+          "collateral": 7,
+          "excess": 7,
+          "both": 86,
+          "cases": 192,
+          "pairs": 96
+        },
+        "15551": {
+          "exact": 178,
+          "invalid": 0,
+          "collateral": 8,
+          "excess": 8,
+          "both": 84,
+          "cases": 192,
+          "pairs": 96
+        },
+        "16217": {
+          "exact": 167,
+          "invalid": 0,
+          "collateral": 20,
+          "excess": 20,
+          "both": 76,
+          "cases": 192,
+          "pairs": 96
+        }
+      },
+      "by_skill": {
+        "owner": {
+          "exact": 92,
+          "invalid": 0,
+          "collateral": 4,
+          "excess": 4,
+          "both": 45,
+          "cases": 96,
+          "pairs": 48
+        },
+        "later": {
+          "exact": 87,
+          "invalid": 0,
+          "collateral": 7,
+          "excess": 7,
+          "both": 41,
+          "cases": 96,
+          "pairs": 48
+        },
+        "earlier": {
+          "exact": 87,
+          "invalid": 0,
+          "collateral": 0,
+          "excess": 0,
+          "both": 39,
+          "cases": 96,
+          "pairs": 48
+        },
+        "repeat": {
+          "exact": 91,
+          "invalid": 0,
+          "collateral": 2,
+          "excess": 2,
+          "both": 44,
+          "cases": 96,
+          "pairs": 48
+        },
+        "only": {
+          "exact": 94,
+          "invalid": 0,
+          "collateral": 2,
+          "excess": 2,
+          "both": 46,
+          "cases": 96,
+          "pairs": 48
+        },
+        "except": {
+          "exact": 76,
+          "invalid": 0,
+          "collateral": 20,
+          "excess": 20,
+          "both": 31,
+          "cases": 96,
+          "pairs": 48
+        }
+      },
+      "gained_vs_original": 170,
+      "lost_vs_original": 13
+    },
+    "direct-725": {
+      "total": {
+        "exact": 528,
+        "invalid": 0,
+        "collateral": 41,
+        "excess": 41,
+        "both": 246,
+        "cases": 576,
+        "pairs": 288
+      },
+      "by_seed": {
+        "14923": {
+          "exact": 179,
+          "invalid": 0,
+          "collateral": 12,
+          "excess": 12,
+          "both": 83,
+          "cases": 192,
+          "pairs": 96
+        },
+        "15551": {
+          "exact": 179,
+          "invalid": 0,
+          "collateral": 11,
+          "excess": 11,
+          "both": 86,
+          "cases": 192,
+          "pairs": 96
+        },
+        "16217": {
+          "exact": 170,
+          "invalid": 0,
+          "collateral": 18,
+          "excess": 18,
+          "both": 77,
+          "cases": 192,
+          "pairs": 96
+        }
+      },
+      "by_skill": {
+        "owner": {
+          "exact": 93,
+          "invalid": 0,
+          "collateral": 3,
+          "excess": 3,
+          "both": 46,
+          "cases": 96,
+          "pairs": 48
+        },
+        "later": {
+          "exact": 85,
+          "invalid": 0,
+          "collateral": 9,
+          "excess": 9,
+          "both": 39,
+          "cases": 96,
+          "pairs": 48
+        },
+        "earlier": {
+          "exact": 91,
+          "invalid": 0,
+          "collateral": 2,
+          "excess": 2,
+          "both": 44,
+          "cases": 96,
+          "pairs": 48
+        },
+        "repeat": {
+          "exact": 92,
+          "invalid": 0,
+          "collateral": 2,
+          "excess": 2,
+          "both": 45,
+          "cases": 96,
+          "pairs": 48
+        },
+        "only": {
+          "exact": 95,
+          "invalid": 0,
+          "collateral": 1,
+          "excess": 1,
+          "both": 47,
+          "cases": 96,
+          "pairs": 48
+        },
+        "except": {
+          "exact": 72,
+          "invalid": 0,
+          "collateral": 24,
+          "excess": 24,
+          "both": 25,
+          "cases": 96,
+          "pairs": 48
+        }
+      },
+      "gained_vs_original": 168,
+      "lost_vs_original": 11
+    },
+    "direct-951": {
+      "total": {
+        "exact": 519,
+        "invalid": 0,
+        "collateral": 50,
+        "excess": 50,
+        "both": 244,
+        "cases": 576,
+        "pairs": 288
+      },
+      "by_seed": {
+        "14923": {
+          "exact": 180,
+          "invalid": 0,
+          "collateral": 12,
+          "excess": 12,
+          "both": 86,
+          "cases": 192,
+          "pairs": 96
+        },
+        "15551": {
+          "exact": 168,
+          "invalid": 0,
+          "collateral": 19,
+          "excess": 19,
+          "both": 79,
+          "cases": 192,
+          "pairs": 96
+        },
+        "16217": {
+          "exact": 171,
+          "invalid": 0,
+          "collateral": 19,
+          "excess": 19,
+          "both": 79,
+          "cases": 192,
+          "pairs": 96
+        }
+      },
+      "by_skill": {
+        "owner": {
+          "exact": 92,
+          "invalid": 0,
+          "collateral": 4,
+          "excess": 4,
+          "both": 45,
+          "cases": 96,
+          "pairs": 48
+        },
+        "later": {
+          "exact": 80,
+          "invalid": 0,
+          "collateral": 14,
+          "excess": 14,
+          "both": 35,
+          "cases": 96,
+          "pairs": 48
+        },
+        "earlier": {
+          "exact": 89,
+          "invalid": 0,
+          "collateral": 4,
+          "excess": 4,
+          "both": 43,
+          "cases": 96,
+          "pairs": 48
+        },
+        "repeat": {
+          "exact": 88,
+          "invalid": 0,
+          "collateral": 6,
+          "excess": 6,
+          "both": 43,
+          "cases": 96,
+          "pairs": 48
+        },
+        "only": {
+          "exact": 92,
+          "invalid": 0,
+          "collateral": 4,
+          "excess": 4,
+          "both": 45,
+          "cases": 96,
+          "pairs": 48
+        },
+        "except": {
+          "exact": 78,
+          "invalid": 0,
+          "collateral": 18,
+          "excess": 18,
+          "both": 33,
+          "cases": 96,
+          "pairs": 48
+        }
+      },
+      "gained_vs_original": 167,
+      "lost_vs_original": 12
+    }
+  },
+  "historical": {
+    "base": {
+      "total": {
+        "exact": 0,
+        "invalid": 0,
+        "collateral": 524,
+        "excess": 524,
+        "both": 0,
+        "cases": 576,
+        "pairs": 288
+      },
+      "by_seed": {
+        "7919": {
+          "exact": 0,
+          "invalid": 0,
+          "collateral": 164,
+          "excess": 164,
+          "both": 0,
+          "cases": 192,
+          "pairs": 96
+        },
+        "8837": {
+          "exact": 0,
+          "invalid": 0,
+          "collateral": 183,
+          "excess": 183,
+          "both": 0,
+          "cases": 192,
+          "pairs": 96
+        },
+        "9781": {
+          "exact": 0,
+          "invalid": 0,
+          "collateral": 177,
+          "excess": 177,
+          "both": 0,
+          "cases": 192,
+          "pairs": 96
+        }
+      },
+      "by_skill": {
+        "owner": {
+          "exact": 0,
+          "invalid": 0,
+          "collateral": 89,
+          "excess": 89,
+          "both": 0,
+          "cases": 96,
+          "pairs": 48
+        },
+        "later": {
+          "exact": 0,
+          "invalid": 0,
+          "collateral": 92,
+          "excess": 92,
+          "both": 0,
+          "cases": 96,
+          "pairs": 48
+        },
+        "earlier": {
+          "exact": 0,
+          "invalid": 0,
+          "collateral": 86,
+          "excess": 86,
+          "both": 0,
+          "cases": 96,
+          "pairs": 48
+        },
+        "repeat": {
+          "exact": 0,
+          "invalid": 0,
+          "collateral": 84,
+          "excess": 84,
+          "both": 0,
+          "cases": 96,
+          "pairs": 48
+        },
+        "only": {
+          "exact": 0,
+          "invalid": 0,
+          "collateral": 85,
+          "excess": 85,
+          "both": 0,
+          "cases": 96,
+          "pairs": 48
+        },
+        "except": {
+          "exact": 0,
+          "invalid": 0,
+          "collateral": 88,
+          "excess": 88,
+          "both": 0,
+          "cases": 96,
+          "pairs": 48
+        }
+      },
+      "gained_vs_original": 0,
+      "lost_vs_original": 80
+    },
+    "original": {
+      "total": {
+        "exact": 281,
+        "invalid": 0,
+        "collateral": 155,
+        "excess": 155,
+        "both": 80,
+        "cases": 576,
+        "pairs": 288
+      },
+      "by_seed": {
+        "7919": {
+          "exact": 90,
+          "invalid": 0,
+          "collateral": 52,
+          "excess": 52,
+          "both": 26,
+          "cases": 192,
+          "pairs": 96
+        },
+        "8837": {
+          "exact": 92,
+          "invalid": 0,
+          "collateral": 55,
+          "excess": 55,
+          "both": 24,
+          "cases": 192,
+          "pairs": 96
+        },
+        "9781": {
+          "exact": 99,
+          "invalid": 0,
+          "collateral": 48,
+          "excess": 48,
+          "both": 30,
+          "cases": 192,
+          "pairs": 96
+        }
+      },
+      "by_skill": {
+        "owner": {
+          "exact": 62,
+          "invalid": 0,
+          "collateral": 33,
+          "excess": 33,
+          "both": 22,
+          "cases": 96,
+          "pairs": 48
+        },
+        "later": {
+          "exact": 2,
+          "invalid": 0,
+          "collateral": 52,
+          "excess": 52,
+          "both": 0,
+          "cases": 96,
+          "pairs": 48
+        },
+        "earlier": {
+          "exact": 35,
+          "invalid": 0,
+          "collateral": 17,
+          "excess": 17,
+          "both": 0,
+          "cases": 96,
+          "pairs": 48
+        },
+        "repeat": {
+          "exact": 41,
+          "invalid": 0,
+          "collateral": 16,
+          "excess": 16,
+          "both": 6,
+          "cases": 96,
+          "pairs": 48
+        },
+        "only": {
+          "exact": 75,
+          "invalid": 0,
+          "collateral": 20,
+          "excess": 20,
+          "both": 30,
+          "cases": 96,
+          "pairs": 48
+        },
+        "except": {
+          "exact": 66,
+          "invalid": 0,
+          "collateral": 17,
+          "excess": 17,
+          "both": 22,
+          "cases": 96,
+          "pairs": 48
+        }
+      },
+      "gained_vs_original": 0,
+      "lost_vs_original": 0
+    },
+    "bounded-421": {
+      "total": {
+        "exact": 564,
+        "invalid": 0,
+        "collateral": 9,
+        "excess": 9,
+        "both": 279,
+        "cases": 576,
+        "pairs": 288
+      },
+      "by_seed": {
+        "7919": {
+          "exact": 188,
+          "invalid": 0,
+          "collateral": 3,
+          "excess": 3,
+          "both": 92,
+          "cases": 192,
+          "pairs": 96
+        },
+        "8837": {
+          "exact": 189,
+          "invalid": 0,
+          "collateral": 3,
+          "excess": 3,
+          "both": 94,
+          "cases": 192,
+          "pairs": 96
+        },
+        "9781": {
+          "exact": 187,
+          "invalid": 0,
+          "collateral": 3,
+          "excess": 3,
+          "both": 93,
+          "cases": 192,
+          "pairs": 96
+        }
+      },
+      "by_skill": {
+        "owner": {
+          "exact": 96,
+          "invalid": 0,
+          "collateral": 0,
+          "excess": 0,
+          "both": 48,
+          "cases": 96,
+          "pairs": 48
+        },
+        "later": {
+          "exact": 91,
+          "invalid": 0,
+          "collateral": 2,
+          "excess": 2,
+          "both": 45,
+          "cases": 96,
+          "pairs": 48
+        },
+        "earlier": {
+          "exact": 96,
+          "invalid": 0,
+          "collateral": 0,
+          "excess": 0,
+          "both": 48,
+          "cases": 96,
+          "pairs": 48
+        },
+        "repeat": {
+          "exact": 94,
+          "invalid": 0,
+          "collateral": 2,
+          "excess": 2,
+          "both": 47,
+          "cases": 96,
+          "pairs": 48
+        },
+        "only": {
+          "exact": 91,
+          "invalid": 0,
+          "collateral": 5,
+          "excess": 5,
+          "both": 43,
+          "cases": 96,
+          "pairs": 48
+        },
+        "except": {
+          "exact": 96,
+          "invalid": 0,
+          "collateral": 0,
+          "excess": 0,
+          "both": 48,
+          "cases": 96,
+          "pairs": 48
+        }
+      },
+      "gained_vs_original": 202,
+      "lost_vs_original": 3
+    },
+    "bounded-725": {
+      "total": {
+        "exact": 567,
+        "invalid": 0,
+        "collateral": 7,
+        "excess": 7,
+        "both": 281,
+        "cases": 576,
+        "pairs": 288
+      },
+      "by_seed": {
+        "7919": {
+          "exact": 189,
+          "invalid": 0,
+          "collateral": 3,
+          "excess": 3,
+          "both": 93,
+          "cases": 192,
+          "pairs": 96
+        },
+        "8837": {
+          "exact": 189,
+          "invalid": 0,
+          "collateral": 3,
+          "excess": 3,
+          "both": 94,
+          "cases": 192,
+          "pairs": 96
+        },
+        "9781": {
+          "exact": 189,
+          "invalid": 0,
+          "collateral": 1,
+          "excess": 1,
+          "both": 94,
+          "cases": 192,
+          "pairs": 96
+        }
+      },
+      "by_skill": {
+        "owner": {
+          "exact": 94,
+          "invalid": 0,
+          "collateral": 2,
+          "excess": 2,
+          "both": 47,
+          "cases": 96,
+          "pairs": 48
+        },
+        "later": {
+          "exact": 94,
+          "invalid": 0,
+          "collateral": 0,
+          "excess": 0,
+          "both": 47,
+          "cases": 96,
+          "pairs": 48
+        },
+        "earlier": {
+          "exact": 96,
+          "invalid": 0,
+          "collateral": 0,
+          "excess": 0,
+          "both": 48,
+          "cases": 96,
+          "pairs": 48
+        },
+        "repeat": {
+          "exact": 96,
+          "invalid": 0,
+          "collateral": 0,
+          "excess": 0,
+          "both": 48,
+          "cases": 96,
+          "pairs": 48
+        },
+        "only": {
+          "exact": 91,
+          "invalid": 0,
+          "collateral": 5,
+          "excess": 5,
+          "both": 43,
+          "cases": 96,
+          "pairs": 48
+        },
+        "except": {
+          "exact": 96,
+          "invalid": 0,
+          "collateral": 0,
+          "excess": 0,
+          "both": 48,
+          "cases": 96,
+          "pairs": 48
+        }
+      },
+      "gained_vs_original": 205,
+      "lost_vs_original": 4
+    },
+    "bounded-951": {
+      "total": {
+        "exact": 562,
+        "invalid": 0,
+        "collateral": 14,
+        "excess": 14,
+        "both": 275,
+        "cases": 576,
+        "pairs": 288
+      },
+      "by_seed": {
+        "7919": {
+          "exact": 187,
+          "invalid": 0,
+          "collateral": 5,
+          "excess": 5,
+          "both": 91,
+          "cases": 192,
+          "pairs": 96
+        },
+        "8837": {
+          "exact": 189,
+          "invalid": 0,
+          "collateral": 3,
+          "excess": 3,
+          "both": 93,
+          "cases": 192,
+          "pairs": 96
+        },
+        "9781": {
+          "exact": 186,
+          "invalid": 0,
+          "collateral": 6,
+          "excess": 6,
+          "both": 91,
+          "cases": 192,
+          "pairs": 96
+        }
+      },
+      "by_skill": {
+        "owner": {
+          "exact": 96,
+          "invalid": 0,
+          "collateral": 0,
+          "excess": 0,
+          "both": 48,
+          "cases": 96,
+          "pairs": 48
+        },
+        "later": {
+          "exact": 89,
+          "invalid": 0,
+          "collateral": 7,
+          "excess": 7,
+          "both": 41,
+          "cases": 96,
+          "pairs": 48
+        },
+        "earlier": {
+          "exact": 96,
+          "invalid": 0,
+          "collateral": 0,
+          "excess": 0,
+          "both": 48,
+          "cases": 96,
+          "pairs": 48
+        },
+        "repeat": {
+          "exact": 94,
+          "invalid": 0,
+          "collateral": 2,
+          "excess": 2,
+          "both": 47,
+          "cases": 96,
+          "pairs": 48
+        },
+        "only": {
+          "exact": 91,
+          "invalid": 0,
+          "collateral": 5,
+          "excess": 5,
+          "both": 43,
+          "cases": 96,
+          "pairs": 48
+        },
+        "except": {
+          "exact": 96,
+          "invalid": 0,
+          "collateral": 0,
+          "excess": 0,
+          "both": 48,
+          "cases": 96,
+          "pairs": 48
+        }
+      },
+      "gained_vs_original": 198,
+      "lost_vs_original": 3
+    },
+    "direct-421": {
+      "total": {
+        "exact": 567,
+        "invalid": 0,
+        "collateral": 7,
+        "excess": 7,
+        "both": 280,
+        "cases": 576,
+        "pairs": 288
+      },
+      "by_seed": {
+        "7919": {
+          "exact": 188,
+          "invalid": 0,
+          "collateral": 3,
+          "excess": 3,
+          "both": 92,
+          "cases": 192,
+          "pairs": 96
+        },
+        "8837": {
+          "exact": 190,
+          "invalid": 0,
+          "collateral": 1,
+          "excess": 1,
+          "both": 94,
+          "cases": 192,
+          "pairs": 96
+        },
+        "9781": {
+          "exact": 189,
+          "invalid": 0,
+          "collateral": 3,
+          "excess": 3,
+          "both": 94,
+          "cases": 192,
+          "pairs": 96
+        }
+      },
+      "by_skill": {
+        "owner": {
+          "exact": 96,
+          "invalid": 0,
+          "collateral": 0,
+          "excess": 0,
+          "both": 48,
+          "cases": 96,
+          "pairs": 48
+        },
+        "later": {
+          "exact": 95,
+          "invalid": 0,
+          "collateral": 0,
+          "excess": 0,
+          "both": 47,
+          "cases": 96,
+          "pairs": 48
+        },
+        "earlier": {
+          "exact": 95,
+          "invalid": 0,
+          "collateral": 0,
+          "excess": 0,
+          "both": 47,
+          "cases": 96,
+          "pairs": 48
+        },
+        "repeat": {
+          "exact": 94,
+          "invalid": 0,
+          "collateral": 2,
+          "excess": 2,
+          "both": 47,
+          "cases": 96,
+          "pairs": 48
+        },
+        "only": {
+          "exact": 91,
+          "invalid": 0,
+          "collateral": 5,
+          "excess": 5,
+          "both": 43,
+          "cases": 96,
+          "pairs": 48
+        },
+        "except": {
+          "exact": 96,
+          "invalid": 0,
+          "collateral": 0,
+          "excess": 0,
+          "both": 48,
+          "cases": 96,
+          "pairs": 48
+        }
+      },
+      "gained_vs_original": 203,
+      "lost_vs_original": 3
+    },
+    "direct-725": {
+      "total": {
+        "exact": 568,
+        "invalid": 0,
+        "collateral": 7,
+        "excess": 7,
+        "both": 281,
+        "cases": 576,
+        "pairs": 288
+      },
+      "by_seed": {
+        "7919": {
+          "exact": 188,
+          "invalid": 0,
+          "collateral": 4,
+          "excess": 4,
+          "both": 92,
+          "cases": 192,
+          "pairs": 96
+        },
+        "8837": {
+          "exact": 191,
+          "invalid": 0,
+          "collateral": 1,
+          "excess": 1,
+          "both": 95,
+          "cases": 192,
+          "pairs": 96
+        },
+        "9781": {
+          "exact": 189,
+          "invalid": 0,
+          "collateral": 2,
+          "excess": 2,
+          "both": 94,
+          "cases": 192,
+          "pairs": 96
+        }
+      },
+      "by_skill": {
+        "owner": {
+          "exact": 96,
+          "invalid": 0,
+          "collateral": 0,
+          "excess": 0,
+          "both": 48,
+          "cases": 96,
+          "pairs": 48
+        },
+        "later": {
+          "exact": 93,
+          "invalid": 0,
+          "collateral": 2,
+          "excess": 2,
+          "both": 46,
+          "cases": 96,
+          "pairs": 48
+        },
+        "earlier": {
+          "exact": 96,
+          "invalid": 0,
+          "collateral": 0,
+          "excess": 0,
+          "both": 48,
+          "cases": 96,
+          "pairs": 48
+        },
+        "repeat": {
+          "exact": 96,
+          "invalid": 0,
+          "collateral": 0,
+          "excess": 0,
+          "both": 48,
+          "cases": 96,
+          "pairs": 48
+        },
+        "only": {
+          "exact": 91,
+          "invalid": 0,
+          "collateral": 5,
+          "excess": 5,
+          "both": 43,
+          "cases": 96,
+          "pairs": 48
+        },
+        "except": {
+          "exact": 96,
+          "invalid": 0,
+          "collateral": 0,
+          "excess": 0,
+          "both": 48,
+          "cases": 96,
+          "pairs": 48
+        }
+      },
+      "gained_vs_original": 204,
+      "lost_vs_original": 3
+    },
+    "direct-951": {
+      "total": {
+        "exact": 564,
+        "invalid": 0,
+        "collateral": 8,
+        "excess": 8,
+        "both": 277,
+        "cases": 576,
+        "pairs": 288
+      },
+      "by_seed": {
+        "7919": {
+          "exact": 188,
+          "invalid": 0,
+          "collateral": 4,
+          "excess": 4,
+          "both": 92,
+          "cases": 192,
+          "pairs": 96
+        },
+        "8837": {
+          "exact": 187,
+          "invalid": 0,
+          "collateral": 2,
+          "excess": 2,
+          "both": 92,
+          "cases": 192,
+          "pairs": 96
+        },
+        "9781": {
+          "exact": 189,
+          "invalid": 0,
+          "collateral": 2,
+          "excess": 2,
+          "both": 93,
+          "cases": 192,
+          "pairs": 96
+        }
+      },
+      "by_skill": {
+        "owner": {
+          "exact": 96,
+          "invalid": 0,
+          "collateral": 0,
+          "excess": 0,
+          "both": 48,
+          "cases": 96,
+          "pairs": 48
+        },
+        "later": {
+          "exact": 93,
+          "invalid": 0,
+          "collateral": 3,
+          "excess": 3,
+          "both": 45,
+          "cases": 96,
+          "pairs": 48
+        },
+        "earlier": {
+          "exact": 93,
+          "invalid": 0,
+          "collateral": 0,
+          "excess": 0,
+          "both": 46,
+          "cases": 96,
+          "pairs": 48
+        },
+        "repeat": {
+          "exact": 95,
+          "invalid": 0,
+          "collateral": 0,
+          "excess": 0,
+          "both": 47,
+          "cases": 96,
+          "pairs": 48
+        },
+        "only": {
+          "exact": 91,
+          "invalid": 0,
+          "collateral": 5,
+          "excess": 5,
+          "both": 43,
+          "cases": 96,
+          "pairs": 48
+        },
+        "except": {
+          "exact": 96,
+          "invalid": 0,
+          "collateral": 0,
+          "excess": 0,
+          "both": 48,
+          "cases": 96,
+          "pairs": 48
+        }
+      },
+      "gained_vs_original": 200,
+      "lost_vs_original": 3
+    }
+  }
+}
