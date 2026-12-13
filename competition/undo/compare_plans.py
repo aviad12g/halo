@@ -7,8 +7,8 @@ from pathlib import Path
 
 from focus import AUDIT, PLANS, audit_rows
 from scope import ARMS, SEEDS, review
+from split_decisions import CONTROLS, assemble, reserve
 from split_decisions import SEEDS as FINAL_SEEDS
-from split_decisions import assemble, reserve
 from world import SKILLS, compact, examples, grade, score
 
 TRAIN = (421, 725, 951)
@@ -20,6 +20,8 @@ def experiment(folder, kind):
         arms, primary, earlier = PLANS, AUDIT, HISTORICAL
     elif kind == "scope":
         arms, primary, earlier = ARMS, SEEDS, AUDIT
+    elif kind == "followup":
+        arms, primary, earlier = tuple(CONTROLS), FINAL_SEEDS, AUDIT
     else:
         arms, primary, earlier = ("bounded", "direct"), FINAL_SEEDS, AUDIT
     result = {}
@@ -38,7 +40,7 @@ def experiment(folder, kind):
             summary = (folder / f"fit-{name}.txt").read_text()
             for seed in seeds:
                 outputs = json.loads((folder / name / f"{seed}.json").read_text())
-                if kind == "split" and name != "original":
+                if kind in ("split", "followup") and name != "original":
                     labels = json.loads((folder / name / f"actions-{seed}.json").read_text())
                     assert assemble(records[seed], labels) == outputs
                 counts[seed] = score(records[seed], outputs)
@@ -65,7 +67,7 @@ def experiment(folder, kind):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("kind", choices=["focus", "scope", "split"])
+    parser.add_argument("kind", choices=["focus", "scope", "split", "followup"])
     parser.add_argument("--folder", type=Path)
     args = parser.parse_args()
     directory = args.folder or Path(__file__).parent / "evidence" / args.kind

@@ -13,6 +13,14 @@ from world import compact, examples, grade, replay
 
 SEEDS = (14923, 15551, 16217)
 PLANS = ("direct", "bounded")
+# Follow-up comparisons after the first results. The submitted checkpoint remains bounded, seed 421.
+CONTROLS = {
+    "mixdraft": ("bounded", "draft"),
+    "directrevised": ("direct", "revised"),
+    "directfixed": ("direct", "fixed"),
+    "mixfixed": ("bounded", "fixed"),
+}
+SETTINGS = {"direct": ("direct", "draft"), "bounded": ("bounded", "revised"), **CONTROLS}
 
 
 def reserve(seed):
@@ -97,10 +105,11 @@ def supervision(row, patch):
 
 def training_rows(arm):
     pool, allocation = curricula()
-    bank = templates("revised" if arm == "bounded" else "draft")
+    allocation_name, wording = SETTINGS[arm]
+    bank = templates(wording)
     first = json.loads((SOURCE / "demonstrations.json").read_text())
     second = json.loads((SOURCE / "revisions.json").read_text())["updates"]
-    for key in allocation[arm]:
+    for key in allocation[allocation_name]:
         row = rephrase(pool[key], bank, random.Random(f"scope:{key}"))
         patch = row["patch"]
         for answers in (first, second):
@@ -116,7 +125,7 @@ def training_rows(arm):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("arm", choices=PLANS)
+    parser.add_argument("arm", choices=tuple(SETTINGS))
     args = parser.parse_args()
     ROOT.mkdir(exist_ok=True, parents=True)
     with (ROOT / "train.jsonl").open("w") as out:
