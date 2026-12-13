@@ -417,10 +417,6 @@ def test_tokenize_vlm_dataset_survives_all_rejected_writer_batch():
     assert not pa.types.is_null(tokenized.data.schema.field("pixel_values").type)
 
 
-if __name__ == "__main__":
-    raise SystemExit(pytest.main([__file__, "-v"]))
-
-
 @pytest.mark.parametrize("append_eos", [True, False])
 def test_shared_text_encoder_matches_scalar_ids_and_mask(append_eos):
     backend = Tokenizer(WordLevel({"<unk>": 0, "a": 1, "b": 2, "<end>": 3}, unk_token="<unk>"))
@@ -443,3 +439,7 @@ def test_shared_text_encoder_matches_scalar_ids_and_mask(append_eos):
     assert tokenize_documents(source, tok, cfg, "train")[:] == {"input_ids": expected}
     tok.backend_tokenizer.enable_truncation(max_length=1)
     assert tokenize_documents(source, tok, cfg, "other")[:] == {"input_ids": expected}
+
+
+if __name__ == "__main__":
+    raise SystemExit(pytest.main([__file__, "-v"]))
