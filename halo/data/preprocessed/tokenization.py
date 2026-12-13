@@ -239,17 +239,30 @@ def _can_share_encoder(tokenizer: PreTrainedTokenizer) -> bool:
     )
 
 
-def _encode_documents(texts: list[str], tokenizer: PreTrainedTokenizer, workers: int) -> list[list[int]]:
-    """Share one read-only native vocabulary. Ordered chunks bound scheduling overhead on short documents."""
+def _document_ids(sequences) -> pa.ListArray:
+    """A worker may reject its entire chunk. Give even an empty result the training schema."""
+    return pa.array([ids for ids in sequences if ids], type=pa.list_(pa.int32()))
+
+
+def _encode_documents(
+    texts: list[str], tokenizer: PreTrainedTokenizer, workers: int, eos_id: int | None
+) -> pa.ListArray:
+    """Build Arrow buffers while other chunks are still encoding. Pool.map preserves source order."""
 
     def encode(chunk):
-        return [e.ids for e in tokenizer.backend_tokenizer.encode_batch_fast(chunk, add_special_tokens=False)]
+        rows = []
+        for encoding in tokenizer.backend_tokenizer.encode_batch_fast(chunk, add_special_tokens=False):
+            ids = encoding.ids
+            if eos_id is not None:
+                ids.append(eos_id)
+            rows.append(ids)
+        return _document_ids(rows)
 
     if workers <= 1 or len(texts) <= 16:
         return encode(texts)
     chunks = (texts[i : i + 16] for i in range(0, len(texts), 16))
     with ThreadPoolExecutor(max_workers=workers) as pool:
-        return [ids for part in pool.map(encode, chunks) for ids in part]
+        return pa.concat_arrays(list(pool.map(encode, chunks)))
 
 
 def tokenize_documents(
@@ -273,13 +286,9 @@ def tokenize_documents(
     def documents(batch):
         texts = [t for t in batch.get(field, ()) if isinstance(t, str) and t]
         if shared:
-            sequences = _encode_documents(texts, tokenizer, workers)
-            if eos_id is not None:
-                for ids in sequences:
-                    ids.append(eos_id)
+            tokens = _encode_documents(texts, tokenizer, workers, eos_id)
         else:
-            sequences = [encode_text_document(text, tokenizer, eos_id) for text in texts]
-        tokens = pa.array([ids for ids in sequences if ids], type=pa.list_(pa.int32()))
+            tokens = _document_ids(encode_text_document(t, tokenizer, eos_id) for t in texts)
         columns = {"input_ids": tokens}
         if with_mask:
             ones = pa.repeat(pa.scalar(1, type=pa.int8()), len(tokens.values))
@@ -292,7 +301,7 @@ def tokenize_documents(
         desc=f"tokenizing {split}",
         num_proc=1 if shared else workers,
         batched=True,
-        batch_size=2048 if shared else 1000,
+        batch_size=4096 if shared else 1000,
         remove_columns=list(dataset.column_names),
         features=features,
     )
