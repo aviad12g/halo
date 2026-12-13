@@ -8,11 +8,11 @@ import pytest
 from datasets import Dataset
 
 from halo.configs.grpo_online import OnlineGRPOScriptArguments
-from halo.data.pipeline.coordinated_map import coordinated_map_and_filter
+from halo.data.pipeline.coordinated_map import coordinated_map_and_filter, coordinated_pack
 from halo.data.pipeline.rejected_rows import blank_conversation, build_rejection_row, is_valid_example
 from halo.data.pipeline.text_rows import build_chat_row_processor
 from halo.data.preprocessed.metadata import PreprocessingConfig
-from halo.data.preprocessed.tokenization import tokenize_dataset, tokenize_vlm_dataset
+from halo.data.preprocessed.tokenization import tokenize_dataset, tokenize_documents, tokenize_vlm_dataset
 from halo.data.turn_markers import resolve_eos_token_ids
 from scripts.training.grpo.online import build_rlvr_row_fn
 from tests.common.vlm_fakes import FakeVLMProcessorBase
@@ -232,6 +232,40 @@ def test_tokenize_dataset_text_mode_survives_all_rejected_writer_batch():
     assert len(tokenized) == _NUM_VALID
     for row in tokenized.select(range(0, len(tokenized), 100)):
         assert row["input_ids"] and all(row["attention_mask"])
+
+
+@pytest.mark.parametrize("append_eos", [False, True])
+@pytest.mark.parametrize("strategy", ["bfd", "bfd_split", "wrapped"])
+def test_pack_after_compacting_text_matches_row_filter(strategy, append_eos):
+    """Cross a packing boundary with a fully rejected writer batch and documents longer than the pack."""
+    texts = [""] * _NUM_REJECTED + [None, " ", "one", "two words", "x " * 21] * 360
+    source = Dataset.from_dict({"body": texts, "labels": [[11]] * len(texts)})
+    config = PreprocessingConfig(
+        model_name_or_path="fake/model",
+        mode="text",
+        text_field="body",
+        pack_sequences=True,
+        append_eos=append_eos,
+        max_length=16,
+        packing_strategy=strategy,
+        num_proc=2,
+    )
+    documents = tokenize_documents(source, _WordTokenizer(), config, "train")
+    reference = tokenize_dataset(source, _WordTokenizer(), config)
+    assert documents.column_names == ["input_ids"]
+    assert documents[:] == reference.remove_columns("attention_mask")[:]
+    expected = coordinated_pack(reference, 16, strategy, split="reference", num_proc=1)
+    actual = coordinated_pack(documents, 16, strategy, num_proc=2)
+    assert actual[:] == expected[:]
+
+
+def test_compacting_text_refuses_all_rejected_shards():
+    source = Dataset.from_dict({"text": [None, "", " ", ""]})
+    config = PreprocessingConfig(
+        model_name_or_path="fake/model", mode="text", append_eos=False, pack_sequences=True, num_proc=2
+    )
+    with pytest.raises(ValueError, match="Every example in the 'test' split was dropped"):
+        tokenize_documents(source, _WordTokenizer(), config, "test")
 
 
 def test_tokenize_dataset_all_rejected_still_fails_loud():

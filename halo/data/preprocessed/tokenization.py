@@ -6,7 +6,7 @@ from collections.abc import Callable
 from typing import Any
 
 import torch
-from datasets import Dataset, Features
+from datasets import Dataset, Features, List, Value
 from jinja2 import TemplateError
 from PIL import UnidentifiedImageError
 from PIL.Image import DecompressionBombError
@@ -24,7 +24,12 @@ from halo.data.completion_spans import (
 from halo.data.conversation import TEMPLATE_COLUMN_KNOBS, reject_unsupported_media_parts, resolve_json_value
 from halo.data.pipeline.coordinated_map import coordinated_filter, coordinated_map, resolve_map_num_proc
 from halo.data.pipeline.rejected_rows import is_valid_example, report_rejected_rows
-from halo.data.pipeline.text_rows import build_chat_row_processor, build_text_row_processor, text_render_kwargs
+from halo.data.pipeline.text_rows import (
+    build_chat_row_processor,
+    build_text_row_processor,
+    encode_text_document,
+    text_render_kwargs,
+)
 from halo.data.pipeline.vlm_rows import build_vlm_history
 from halo.data.preprocessed.metadata import PreprocessingConfig
 from halo.data.turn_markers import resolve_eos_token_ids, tokenize_response_template
@@ -213,6 +218,38 @@ def _bake_labels(
             "span_policy": span_policy,
         },
     )
+
+
+def tokenize_documents(
+    dataset: Dataset, tokenizer: PreTrainedTokenizer, config: PreprocessingConfig, split: str
+) -> Dataset:
+    """Emit valid raw documents in order for coordinated_pack, which never consumes the attention mask."""
+    tokenizer = resolve_tokenizer_backend(tokenizer, config.tokenizer_backend)
+    field = config.text_field
+    eos_id = tokenizer.eos_token_id if config.append_eos else None
+
+    def documents(batch):
+        # A real row has an all-ones mask. An empty encoding survives only if EOS made it nonempty.
+        ids = (encode_text_document(text, tokenizer, eos_id) for text in batch.get(field, ()))
+        return {"input_ids": [row for row in ids if row]}
+
+    rows = coordinated_map(
+        dataset,
+        documents,
+        desc=f"tokenizing {split}",
+        num_proc=resolve_map_num_proc(config.num_proc),
+        batched=True,
+        remove_columns=list(dataset.column_names),
+        # Even a worker whose first batch is entirely rejected writes the same type.
+        features=Features({"input_ids": List(Value("int32"))}),
+    )
+    if len(dataset) and not len(rows):
+        raise ValueError(
+            f"Every example in the '{split}' split was dropped during tokenization "
+            f"({len(dataset)} → 0). Check text_field={field!r} and inspect one raw example."
+        )
+    report_rejected_rows(len(dataset), len(rows), f"tokenization of '{split}'")
+    return rows
 
 
 def tokenize_dataset(
