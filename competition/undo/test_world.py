@@ -4,6 +4,7 @@ import json
 import unittest
 from pathlib import Path
 
+from field_actions import LETTERS, choices, decisions, question, teacher_example
 from lessons import ARMS, SIZE, materialize
 from world import SEEDS, compact, examples, grade, score
 
@@ -40,6 +41,30 @@ class WorldTest(unittest.TestCase):
         for field in ("domain", "prompt"):
             self.assertFalse({r[field] for r in held_out} & {r[field] for r in rows.values()})
         self.assertFalse({k for r in held_out for k in r["start"]} & {k for r in rows.values() for k in r["start"]})
+
+    def test_field_interface(self):
+        heldout = []
+        for seed in [4133, 5147, 6151]:
+            rows = examples("transfer", seed, 48)
+            labels = []
+            for row in rows:
+                visible = {k: row[k] for k in ("prompt", "current", "start", "edits")}
+                for field in sorted(row["current"]):
+                    self.assertEqual(question(visible, field), question(row, field))
+                    targets = choices(visible, field)
+                    self.assertEqual(targets[0], None)
+                    self.assertEqual(
+                        set(targets[1:]),
+                        {row["start"][field], *[v for _, k, v in row["edits"] if field == k]}
+                        - {row["current"][field]},
+                    )
+                    speech = teacher_example(visible, field, row["patch"])
+                    labels.append(LETTERS.index(speech["messages"][-1]["content"]))
+            self.assertEqual(score(rows, decisions(rows, labels))["both"], 48)
+            heldout.extend(rows)
+        self.assertEqual(len({r["prompt"] for r in heldout}), 288)
+        rest = examples("lessons", 421, 300) + examples("probe", 812, 48) + examples("test", 1019, 48)
+        self.assertFalse({k for r in heldout for k in r["start"]} & {k for r in rest for k in r["start"]})
 
     def test_overwrite(self):
         row = {"current": {"room": "C", "time": "11"}, "patch": {"time": "10"}}

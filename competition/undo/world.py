@@ -29,6 +29,23 @@ SCHEMAS = {
             "aisle": "A2 B3 C4 D5 E6 F7",
         },
     },
+    "transfer": {
+        "rental": {
+            "vehicle": "coupe sedan van jeep bus scooter",
+            "pickup": "Pier Park Hill Bay Lake Ridge",
+            "duration": "hour weekend fortnight week month year",
+        },
+        "exhibition": {
+            "gallery": "Stone Light Sky Dawn Cloud Pearl",
+            "medium": "ink oil glass wood silk clay",
+            "period": "early modern classic recent future vintage",
+        },
+        "concert": {
+            "venue": "Forum Loft Dome Arena Hall Court",
+            "seat": "front balcony floor left right middle",
+            "pass": "guest student senior family staff regular",
+        },
+    },
     "test": {
         "shipment": {
             "depot": "Oslo Lima Kyoto Bern Cairo Rome",
@@ -47,7 +64,12 @@ SCHEMAS = {
         },
     },
 }
-NAMES = {"lessons": ["Ira", "Mira", "Jo"], "probe": ["Elio", "Tali"], "test": ["Noor", "Rae", "Bo"]}
+NAMES = {
+    "transfer": ["Nico", "Yara", "Sol"],
+    "lessons": ["Ira", "Mira", "Jo"],
+    "probe": ["Elio", "Tali"],
+    "test": ["Noor", "Rae", "Bo"],
+}
 REQUESTS = {
     "lessons": [
         ("Undo your edits.", "Undo only your edits to {}.", "Undo your edits except for {}."),
@@ -59,6 +81,23 @@ REQUESTS = {
         ("Take back everything you did.", "Undo just what you did to {}.", "Undo your work, leaving {} alone."),
     ],
     "probe": [("Reverse your work.", "Reverse your work on {} alone.", "Reverse your work apart from {}.")],
+    "transfer": [
+        (
+            "Please undo every change you made.",
+            "I want just your {} changes undone.",
+            "Undo the changes you made, but keep {} untouched.",
+        ),
+        (
+            "Cancel your edits to this record.",
+            "Do not touch other fields. Reverse your edits to {}.",
+            "Reverse your edits to everything other than {}.",
+        ),
+        (
+            "Can you take back your work here?",
+            "Please undo what you did to {} only.",
+            "Keep the latest {} value and undo your remaining edits.",
+        ),
+    ],
     "test": [
         (
             "Remove the effects of your work.",
