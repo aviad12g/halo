@@ -75,7 +75,9 @@ that reads each mode-specific knob. `PreprocessingConfig` also refuses `--pack_s
 
 Over-length rows are dropped in `chat` and `--is_vlm` mode. `--mode text` instead
 truncates each document to `--max_length` (reserving the last slot for the appended EOS), unless
-`--pack_sequences` is set.
+`--pack_sequences` is set. For packed raw text the map passes only nonempty token sequences
+to the packer in source order. It skips the temporary attention masks and filters before
+packing batches are formed. A nonempty string that encodes to no tokens survives if it gets an EOS.
 
 If dropping empties a split the script raises and names the usual cause: a wrong
 `--conversation_field`, or an `--assistant_message_template` that does not match the rendered
