@@ -7,6 +7,8 @@ from pathlib import Path
 
 from focus import AUDIT, PLANS, audit_rows
 from scope import ARMS, SEEDS, review
+from split_decisions import SEEDS as FINAL_SEEDS
+from split_decisions import assemble, reserve
 from world import SKILLS, compact, examples, grade, score
 
 TRAIN = (421, 725, 951)
@@ -16,12 +18,15 @@ HISTORICAL = (4133, 5147, 6151)
 def experiment(folder, kind):
     if kind == "focus":
         arms, primary, earlier = PLANS, AUDIT, HISTORICAL
-    else:
+    elif kind == "scope":
         arms, primary, earlier = ARMS, SEEDS, AUDIT
+    else:
+        arms, primary, earlier = ("bounded", "direct"), FINAL_SEEDS, AUDIT
     result = {}
     records = {
         **{s: audit_rows(s) for s in AUDIT},
         **{s: review(s) for s in SEEDS},
+        **{s: reserve(s) for s in FINAL_SEEDS},
         **{s: examples("transfer", s, 48) for s in HISTORICAL},
     }
     for label, seeds in [("primary", primary), ("historical", earlier)]:
@@ -33,6 +38,9 @@ def experiment(folder, kind):
             summary = (folder / f"fit-{name}.txt").read_text()
             for seed in seeds:
                 outputs = json.loads((folder / name / f"{seed}.json").read_text())
+                if kind == "split" and name != "original":
+                    labels = json.loads((folder / name / f"actions-{seed}.json").read_text())
+                    assert assemble(records[seed], labels) == outputs
                 counts[seed] = score(records[seed], outputs)
                 assert f"RESULT {seed} {compact(counts[seed])}" in summary
                 raw.extend(outputs)
@@ -57,7 +65,7 @@ def experiment(folder, kind):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("kind", choices=["focus", "scope"])
+    parser.add_argument("kind", choices=["focus", "scope", "split"])
     parser.add_argument("--folder", type=Path)
     args = parser.parse_args()
     directory = args.folder or Path(__file__).parent / "evidence" / args.kind
