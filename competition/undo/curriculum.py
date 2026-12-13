@@ -3,6 +3,7 @@
 import gc
 import json
 import re
+import sys
 from pathlib import Path
 
 import torch
@@ -32,13 +33,30 @@ def allocate(engine, context):
     question = GUIDE + "\n" + context + "\n" + PLAN
     for _ in range(3):
         raw = consult(engine, question)
+        sys.stdout.write(f"PROPOSAL {raw[:500]}\n")
         m = re.search(r"\[\s*\d+(?:\s*,\s*\d+){5}\s*\]", raw)
         if m:
             values = json.loads(m[0])
             if all(1 <= n <= 50 for n in values):
                 return {"weights": values, "answer": raw}
         question += "\nReturn only the 6-element JSON array with integers from 1 through 50."
-    raise ValueError("Unusable teacher plan")
+    # Force a single 1-9 priority decision per skill if the free response breaks the schema.
+    model, tok = engine
+    priorities = []
+    for skill in SKILLS:
+        q = (
+            GUIDE
+            + "\n"
+            + context
+            + f"\nRate the training priority of {skill} on a scale from 1 to 9. Reply with one digit."
+        )
+        prompt = tok.apply_chat_template([{"role": "user", "content": q}], tokenize=False, add_generation_prompt=True)
+        tokens = tok(prompt, return_tensors="pt").to("cuda")
+        digits = [tok.encode(str(i), add_special_tokens=False)[0] for i in range(1, 10)]
+        with torch.inference_mode():
+            logits = model(**tokens, logits_to_keep=1).logits[0, -1, digits]
+        priorities.append(int(logits.argmax()) + 1)
+    return {"weights": priorities, "answer": raw, "mode": "constrained per skill"}
 
 
 def analyze(rows, answers):
@@ -76,6 +94,7 @@ def design():
         + context
         + "\nWrite a short coaching note to the teacher. First identify a weakness in the proposed lessons themselves. Then explain at least one concrete student error and what teaching gap might cause it. Recommend specific changes to the allocation for generalization, including a measurable prediction. Address the teacher directly.",
     )
+    sys.stdout.write(f"NOTE {note}\n")
     coached = allocate(
         teacher,
         context + "\nAdapt the first curriculum to this evidence. Follow the independent critic's advice:\n" + note,

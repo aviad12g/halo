@@ -1,6 +1,7 @@
 """Generate a patch from a base model or a PEFT adapter and score held-out pairs."""
 
 import argparse
+import sys
 from pathlib import Path
 
 import torch
@@ -58,9 +59,16 @@ def main():
     parser.add_argument("--save", type=Path)
     args = parser.parse_args()
     engine = load_model(adapter=args.model)
-    [evaluate(engine, seed, args.save) for seed in args.seed or SEEDS]
-    for _k, _den in [("both", "pairs"), ("exact", "cases"), ("collateral", "cases"), ("invalid", "cases")]:
-        pass
+    reports = []
+    for seed in args.seed or SEEDS:
+        summary = evaluate(engine, seed, args.save)
+        sys.stdout.write(f"RESULT {seed} {compact(summary)}\n")
+        reports.append(summary)
+    rates = {
+        k: sum(r[k] for r in reports) / sum(r[den] for r in reports)
+        for k, den in [("both", "pairs"), ("exact", "cases"), ("collateral", "cases"), ("invalid", "cases")]
+    }
+    sys.stdout.write(f"MEAN {compact(rates)}\n")
 
 
 if __name__ == "__main__":
