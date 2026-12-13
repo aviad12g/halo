@@ -25,8 +25,8 @@ PLAN = """Allocate training among the six lessons. Give each at least 1 and at m
 ROOT = Path("/tmp/keep-edits")
 
 
-def consult(engine, question):
-    return generate(engine, [[{"role": "user", "content": question}]], limit=256)[0]
+def consult(engine, question, limit=256):
+    return generate(engine, [[{"role": "user", "content": question}]], limit=limit)[0]
 
 
 def allocate(engine, context):
@@ -34,7 +34,7 @@ def allocate(engine, context):
     for _ in range(3):
         raw = consult(engine, question)
         sys.stdout.write(f"PROPOSAL {raw[:500]}\n")
-        m = re.search(r"\[\s*\d+(?:\s*,\s*\d+){5}\s*\]", raw)
+        m = re.search(r"\[\s*\d+(?:\s*,\s*\d+){5}\s*\]", raw.replace(chr(34), ""))
         if m:
             values = json.loads(m[0])
             if all(1 <= n <= 50 for n in values):
@@ -92,7 +92,8 @@ def design():
         GUIDE
         + "\n"
         + context
-        + "\nWrite a short coaching note to the teacher. First identify a weakness in the proposed lessons themselves. Then explain at least one concrete student error and what teaching gap might cause it. Recommend specific changes to the allocation for generalization, including a measurable prediction. Address the teacher directly.",
+        + "\nIn 130 words or fewer, write three short bullet points to the teacher. No greeting or praise. First quote a concrete incorrect patch from the library probe and give the correct patch. Second identify the teaching gap in the initial plan that could explain this. Third recommend a weight change and predict a measurable effect. Do not provide a full weight array.",
+        limit=600,
     )
     sys.stdout.write(f"NOTE {note}\n")
     coached = allocate(
