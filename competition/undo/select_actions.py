@@ -14,12 +14,11 @@ TRANSFER_SEEDS = (4133, 5147, 6151)
 
 
 @torch.inference_mode()
-def predict(engine, rows, batch=32, render=question):
+def classify_actions(engine, queries, batch):
     model, tok = engine
     ids = [tok.encode(x, add_special_tokens=False) for x in LETTERS]
     assert all(len(seq) == 1 for seq in ids)
     ids = [seq[0] for seq in ids]
-    queries = [(render(row, k), len(choices(row, k))) for row in rows for k in sorted(row["current"])]
     labels = []
     for begin in range(0, len(queries), batch):
         part = queries[begin : begin + batch]
@@ -31,7 +30,12 @@ def predict(engine, rows, batch=32, render=question):
         logits = model(**x, use_cache=False, logits_to_keep=1).logits[:, -1, ids].float().cpu()
         assert torch.isfinite(logits).all()
         labels.extend(int(v[:n].argmax()) for v, (_, n) in zip(logits, part, strict=True))
-    return decisions(rows, labels)
+    return labels
+
+
+def predict(engine, rows, batch=32, render=question):
+    queries = [(render(row, k), len(choices(row, k))) for row in rows for k in sorted(row["current"])]
+    return decisions(rows, classify_actions(engine, queries, batch))
 
 
 def main():

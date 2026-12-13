@@ -5,6 +5,23 @@ import random
 from collections import Counter
 
 SCHEMAS = {
+    "reserve": {
+        "conference": {
+            "keynote": "Matteo Helena Tamar Rowan Lee Ava",
+            "track": "systems education design policy linguistics humanities",
+            "building": "H1 C2 E9 T6 R8 W3",
+        },
+        "aquarium": {
+            "tank": "K1 K2 K3 K4 K5 K6",
+            "species": "goby tang wrasse tetra barb guppy",
+            "habitat": "river mangrove reef marsh lagoon shore",
+        },
+        "tailor": {
+            "fabric": "linen cotton rayon wool velvet cashmere",
+            "pattern": "dots plaid stripes floral check solid",
+            "size": "XS S M L XL XXL",
+        },
+    },
     "review": {
         "podcast": {
             "host": "Alex Omri Ali Pat Cameron Dani",
@@ -99,6 +116,7 @@ SCHEMAS = {
     },
 }
 NAMES = {
+    "reserve": ["Rina", "Theo", "Luz"],
     "review": ["Nia", "Ben", "Ori"],
     "audit": ["Lea", "Zev", "Uma"],
     "transfer": ["Nico", "Yara", "Sol"],
@@ -107,6 +125,28 @@ NAMES = {
     "test": ["Noor", "Rae", "Bo"],
 }
 REQUESTS = {
+    "reserve": [
+        (
+            "Would you undo whatever you changed on this entry?",
+            "Please undo what you did to {}. The rest should stay the same.",
+            "Please undo your updates, leaving the current {} in place.",
+        ),
+        (
+            "Roll back the work you did on this item, please.",
+            "It's just {} that I want your work rolled back on.",
+            "The {} is fine. Roll back everything else you changed.",
+        ),
+        (
+            "I need all your edits to this entry taken back.",
+            "Take your edits back on {} alone.",
+            "Take your edits back on everything except {}.",
+        ),
+        (
+            "Revert all of your contributions here, thanks.",
+            "Revert your contributions to {} without affecting anything else.",
+            "Revert all of your contributions other than {}.",
+        ),
+    ],
     "review": [
         (
             "I'd like you to revert your part of this update.",
