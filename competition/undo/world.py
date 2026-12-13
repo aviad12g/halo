@@ -5,6 +5,23 @@ import random
 from collections import Counter
 
 SCHEMAS = {
+    "review": {
+        "podcast": {
+            "host": "Alex Omri Ali Pat Cameron Dani",
+            "topic": "finance weather games literature science cinema",
+            "language": "Greek Dutch Korean Arabic Hebrew German",
+        },
+        "railway": {
+            "platform": "A7 B9 C8 D6 E2 F1",
+            "destination": "Prague Helsinki Madrid Zagreb Stockholm Dublin",
+            "ticket": "single return flex saver first group",
+        },
+        "bakery": {
+            "filling": "cherry plum peach apple nut almond",
+            "icing": "lemon orange vanilla banana berry cocoa",
+            "shape": "round square oval heart star crescent",
+        },
+    },
     "audit": {
         "observatory": {
             "telescope": "Hubble Webb Spitzer Chandra Kepler Gaia",
@@ -82,6 +99,7 @@ SCHEMAS = {
     },
 }
 NAMES = {
+    "review": ["Nia", "Ben", "Ori"],
     "audit": ["Lea", "Zev", "Uma"],
     "transfer": ["Nico", "Yara", "Sol"],
     "lessons": ["Ira", "Mira", "Jo"],
@@ -89,6 +107,28 @@ NAMES = {
     "test": ["Noor", "Rae", "Bo"],
 }
 REQUESTS = {
+    "review": [
+        (
+            "I'd like you to revert your part of this update.",
+            "Of all your changes, please reverse just those affecting {}.",
+            "I like the current {}. Undo your changes everywhere else.",
+        ),
+        (
+            "Can we get rid of the edits you made?",
+            "Leave the rest in place and undo your work on {}.",
+            "Undo what you did, with one exception: {}.",
+        ),
+        (
+            "Please roll back the whole set of changes you made here.",
+            "Just take back your changes to the {} field, thanks.",
+            "Take back your edits to the other fields and let {} stand.",
+        ),
+        (
+            "Could you remove your contributions to this record?",
+            "Could you remove your contributions to {} alone?",
+            "Could you remove your contributions apart from the ones to {}?",
+        ),
+    ],
     "audit": [
         (
             "Back out all of your updates, preserving the other editors' work.",
