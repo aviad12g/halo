@@ -14,12 +14,12 @@ TRANSFER_SEEDS = (4133, 5147, 6151)
 
 
 @torch.inference_mode()
-def predict(engine, rows, batch=32):
+def predict(engine, rows, batch=32, render=question):
     model, tok = engine
     ids = [tok.encode(x, add_special_tokens=False) for x in LETTERS]
     assert all(len(seq) == 1 for seq in ids)
     ids = [seq[0] for seq in ids]
-    queries = [(question(row, k), len(choices(row, k))) for row in rows for k in sorted(row["current"])]
+    queries = [(render(row, k), len(choices(row, k))) for row in rows for k in sorted(row["current"])]
     labels = []
     for begin in range(0, len(queries), batch):
         part = queries[begin : begin + batch]

@@ -5,6 +5,23 @@ import random
 from collections import Counter
 
 SCHEMAS = {
+    "audit": {
+        "observatory": {
+            "telescope": "Hubble Webb Spitzer Chandra Kepler Gaia",
+            "filter": "infrared optical ultraviolet radio visible broadband",
+            "object": "Mars Venus Saturn Jupiter Neptune Uranus",
+        },
+        "workshop": {
+            "station": "S10 S11 S12 S13 S14 S15",
+            "material": "brass aluminum copper silver zinc tin",
+            "finish": "gloss matte satin mirror brushed plain",
+        },
+        "garden": {
+            "crop": "bean basil pepper mint kale lettuce",
+            "plot": "Alpha Beta Delta Gamma Theta Sigma",
+            "irrigation": "drip sprinkler soak furrow manual spray",
+        },
+    },
     "lessons": {
         "meeting": {
             "room": "Oak Elm Pine Birch Rose Ash",
@@ -65,12 +82,30 @@ SCHEMAS = {
     },
 }
 NAMES = {
+    "audit": ["Lea", "Zev", "Uma"],
     "transfer": ["Nico", "Yara", "Sol"],
     "lessons": ["Ira", "Mira", "Jo"],
     "probe": ["Elio", "Tali"],
     "test": ["Noor", "Rae", "Bo"],
 }
 REQUESTS = {
+    "audit": [
+        (
+            "Back out all of your updates, preserving the other editors' work.",
+            "Back out your updates to {} alone. Keep the rest intact.",
+            "Back out your updates but spare the {} field.",
+        ),
+        (
+            "Please roll back what you did here.",
+            "Please roll back what you did to {} and to no other field.",
+            "Please roll back what you did except on {}.",
+        ),
+        (
+            "I want your changes reversed.",
+            "The only field where I want your changes reversed is {}.",
+            "Leave {} alone. I want your changes reversed everywhere else.",
+        ),
+    ],
     "lessons": [
         ("Undo your edits.", "Undo only your edits to {}.", "Undo your edits except for {}."),
         (
