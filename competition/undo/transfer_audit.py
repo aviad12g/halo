@@ -21,8 +21,8 @@ DATA = "e2beb6a864395cd028fcc04565822a05b43f5a84b52a92b35b717d062364d622"
 FAMILIES = ("sums", "alphabet", "order", "reverse")
 
 
-def probes():
-    rng = random.Random(23711)
+def probes(seed=23711):
+    rng = random.Random(seed)
     for family in FAMILIES:
         positions = list(range(4)) * 16
         rng.shuffle(positions)
