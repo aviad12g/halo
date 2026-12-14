@@ -1,0 +1,121 @@
+{
+  "pairs_with_overlapping_names": 5,
+  "base": {
+    "split": {
+      "exact": 123,
+      "invalid": 0,
+      "collateral": 317,
+      "excess": 317,
+      "both": 10,
+      "cases": 480,
+      "pairs": 240
+    },
+    "scope_plus_replay": {
+      "exact": 375,
+      "invalid": 0,
+      "collateral": 68,
+      "excess": 68,
+      "both": 178,
+      "cases": 480,
+      "pairs": 240
+    },
+    "whole_names": {
+      "exact": 124,
+      "invalid": 0,
+      "collateral": 315,
+      "excess": 315,
+      "both": 10,
+      "cases": 480,
+      "pairs": 240
+    },
+    "whole_names_plus_replay": {
+      "exact": 377,
+      "invalid": 0,
+      "collateral": 66,
+      "excess": 66,
+      "both": 179,
+      "cases": 480,
+      "pairs": 240
+    },
+    "scope_correct": 296,
+    "sums": {
+      "mc": 25,
+      "free": 62,
+      "count": 64
+    },
+    "alphabet": {
+      "mc": 47,
+      "free": 54,
+      "count": 64
+    },
+    "order": {
+      "mc": 45,
+      "free": 41,
+      "count": 64
+    },
+    "reverse": {
+      "mc": 33,
+      "free": 16,
+      "count": 64
+    }
+  },
+  "submitted": {
+    "split": {
+      "exact": 405,
+      "invalid": 0,
+      "collateral": 61,
+      "excess": 61,
+      "both": 192,
+      "cases": 480,
+      "pairs": 240
+    },
+    "scope_plus_replay": {
+      "exact": 433,
+      "invalid": 0,
+      "collateral": 38,
+      "excess": 38,
+      "both": 213,
+      "cases": 480,
+      "pairs": 240
+    },
+    "whole_names": {
+      "exact": 408,
+      "invalid": 0,
+      "collateral": 59,
+      "excess": 59,
+      "both": 194,
+      "cases": 480,
+      "pairs": 240
+    },
+    "whole_names_plus_replay": {
+      "exact": 436,
+      "invalid": 0,
+      "collateral": 36,
+      "excess": 36,
+      "both": 215,
+      "cases": 480,
+      "pairs": 240
+    },
+    "scope_correct": 426,
+    "sums": {
+      "mc": 23,
+      "free": 57,
+      "count": 64
+    },
+    "alphabet": {
+      "mc": 44,
+      "free": 48,
+      "count": 64
+    },
+    "order": {
+      "mc": 46,
+      "free": 44,
+      "count": 64
+    },
+    "reverse": {
+      "mc": 29,
+      "free": 16,
+      "count": 64
+    }
+  }
+}

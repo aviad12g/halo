@@ -62,5 +62,29 @@
   "stress.jsonl": {
     "sha256": "b02bd91e2b580f15da0e5b3f94d2e65e0db20b34e56204bae99b8edccb50cd2c",
     "count": 384
+  },
+  "npm-ranges.txt": {
+    "sha256": "e2beb6a864395cd028fcc04565822a05b43f5a84b52a92b35b717d062364d622",
+    "count": 240
+  },
+  "versions.jsonl": {
+    "sha256": "954986c10715274550901dd638e44ca50942dcfdbe2bbad650cacf9f0170ad51",
+    "count": 480
+  },
+  "extended.jsonl": {
+    "sha256": "fd937c7fc65df6850fb608e296a6688cb0815046629e0217aa45c4b50f2c9bf5",
+    "count": 16384
+  },
+  "mixed.jsonl": {
+    "sha256": "2d72b0d09e9d047e3b91a3dbad36d127cdb15f3a3b23d1347c5a4bd89cd7f247",
+    "count": 384
+  },
+  "suffix.jsonl": {
+    "sha256": "7bdc04f34b47b97f942f9d59382e5b6d22ff5235832aaf70a1772d621b920860",
+    "count": 16384
+  },
+  "probes.jsonl": {
+    "sha256": "2722181c09f4ee4989fbd11d8fda30fd3c3d96b9591ff6f6246c4bd48c3d246d",
+    "count": 256
   }
 }

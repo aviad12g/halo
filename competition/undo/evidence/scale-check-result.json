@@ -1,0 +1,46 @@
+{
+  "0": {
+    "exact": 5,
+    "invalid": 0,
+    "collateral": 109,
+    "excess": 109,
+    "both": 0,
+    "cases": 128,
+    "pairs": 64,
+    "mc": 134,
+    "free": 174
+  },
+  "16": {
+    "exact": 126,
+    "invalid": 0,
+    "collateral": 1,
+    "excess": 1,
+    "both": 62,
+    "cases": 128,
+    "pairs": 64,
+    "mc": 141,
+    "free": 145
+  },
+  "12": {
+    "exact": 119,
+    "invalid": 0,
+    "collateral": 3,
+    "excess": 3,
+    "both": 55,
+    "cases": 128,
+    "pairs": 64,
+    "mc": 146,
+    "free": 154
+  },
+  "8": {
+    "exact": 48,
+    "invalid": 0,
+    "collateral": 58,
+    "excess": 58,
+    "both": 10,
+    "cases": 128,
+    "pairs": 64,
+    "mc": 139,
+    "free": 163
+  }
+}

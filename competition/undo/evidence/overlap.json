@@ -1,0 +1,7 @@
+{
+  "unique_train": 10735,
+  "unique_eval": 1179,
+  "exact": 0,
+  "max_jaccard": 0.36363636363636365,
+  "at_least_0.8": 0
+}
