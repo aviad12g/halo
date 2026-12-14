@@ -47,7 +47,7 @@ REQUESTS = (
 )
 
 
-def extra_lessons():
+def extra_lessons(*, suffix=False):
     rng = random.Random(29303)
     for i in range(8192):
         key = rng.choice(("shape_id", "material", "jacket", "series", "granularity", "coating", "shift", "locale"))
@@ -88,6 +88,10 @@ def extra_lessons():
             )
             for _ in range(steps)
         ]
+        if suffix:
+            # Use the same last two writes, folding the earlier prefix into the starting value.
+            start = replay(start, edits[:-2], set())
+            edits = edits[-2:]
         now = replay(start, edits, set())
         row = {"start": start, "edits": edits, "current": now}
         survivor = replay(start, edits, {key})[key]
@@ -97,8 +101,8 @@ def extra_lessons():
         yield {"messages": [*history_question(row, key), {"role": "assistant", "content": LETTERS[label]}]}
 
 
-def lessons():
-    examples = [*training_rows("bounded"), *extra_lessons()]
+def lessons(*, suffix=False):
+    examples = [*training_rows("bounded"), *extra_lessons(suffix=suffix)]
     assert len(examples) == 16384
     random.Random(29191).shuffle(examples)
     return examples
@@ -148,6 +152,9 @@ def fresh(seed):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("output", type=Path)
+    parser.add_argument(
+        "--suffix", action="store_true", help="Train on matched two-edit histories in the added examples."
+    )
     args = parser.parse_args()
     args.output.parent.mkdir(exist_ok=True, parents=True)
-    args.output.write_text("".join(compact(e) + "\n" for e in lessons()))
+    args.output.write_text("".join(compact(e) + "\n" for e in lessons(suffix=args.suffix)))
