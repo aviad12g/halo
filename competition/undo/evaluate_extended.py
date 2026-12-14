@@ -15,7 +15,10 @@ from verify_edits import proposed_action
 from world import compact, score
 
 
-def suites(ranges=None):
+def suites(ranges=None, seed_override=None):
+    if seed_override is not None:
+        yield f"fresh-{seed_override}", fresh(seed_override)
+        return
     for seed in SEEDS:
         yield f"fresh-{seed}", fresh(seed)
     for seed in SHORT:
@@ -26,7 +29,7 @@ def suites(ranges=None):
         yield "versions", read(ranges)[0]
 
 
-def evaluate(folder, model=None, ranges=None):
+def evaluate(folder, model=None, ranges=None, seed_override=None):
     if model:
         from evaluate import load_model  # noqa: PLC0415
         from huggingface_hub import snapshot_download  # noqa: PLC0415
@@ -39,7 +42,7 @@ def evaluate(folder, model=None, ranges=None):
         folder.mkdir(exist_ok=False, parents=True)
         engine = load_model(adapter=None if model == "base" else model)
     result = {}
-    for name, rows in suites(ranges):
+    for name, rows in suites(ranges, seed_override):
         inputs = [{k: r[k] for k in ("start", "current", "edits", "prompt")} for r in rows]
         path = folder / (name + ".json")
         if model:
@@ -52,6 +55,10 @@ def evaluate(folder, model=None, ranges=None):
         replay = [proposed_action(r, k) for r, k in zip(inputs, labels[::stride], strict=True)]
         result[name] = {"split": score(rows, output), "scope_with_replay": score(rows, replay)}
         sys.stdout.write(f"{name} {compact(result[name])}\n")
+    tests = [r["split"] for n, r in result.items() if n.startswith("fresh-")]
+    solved = sum(v["both"] for v in tests)
+    total = sum(v["pairs"] for v in tests)
+    sys.stdout.write(f"PRIMARY {solved} / {total} = {solved / total:.6f}\n")
     return result
 
 
@@ -60,5 +67,6 @@ if __name__ == "__main__":
     parser.add_argument("folder", type=Path)
     parser.add_argument("--model", help="base, Hub ID or adapter path. Omit to grade saved letters on CPU.")
     parser.add_argument("--ranges", type=Path)
+    parser.add_argument("--seed", type=int, help="Only run a new five-field batch of 64 pairs with this seed.")
     args = parser.parse_args()
-    evaluate(args.folder, args.model, args.ranges)
+    evaluate(args.folder, args.model, args.ranges, args.seed)
