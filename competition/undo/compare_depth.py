@@ -46,6 +46,13 @@ def summary(root, snapshot, models=MODELS):
             solved[model][group].extend(flags)
             replay_score = score(rows, comparison)
             result.update({f"replay_{k}": replay_score[k] for k in ("both", "exact", "collateral")})
+            agreed = [grade(r, a) for r, a, b in zip(rows, pure, comparison, strict=True) if a == b]
+            result.update(
+                accepted=len(agreed),
+                referred=len(rows) - len(agreed),
+                accepted_exact=sum(g["exact"] for g in agreed),
+                accepted_collateral=sum(g["collateral"] for g in agreed),
+            )
             if group == "versions":
                 changed, fixed_replay = apply(visible, labels)
                 for key, out in (("literal", changed), ("literal_replay", fixed_replay)):
