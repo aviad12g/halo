@@ -116,15 +116,15 @@ def apply(rows, labels):
     return decisions(rows, actions), proposals
 
 
-def infer(rows, directory):
+def infer(rows, directory, adapter_id, revision):
     from evaluate import generate, load_model  # noqa: PLC0415
     from huggingface_hub import snapshot_download  # noqa: PLC0415
     from peft import PeftModel  # noqa: PLC0415
     from select_actions import classify_actions  # noqa: PLC0415
 
     adapter = snapshot_download(
-        ADAPTER,
-        revision=REVISION,
+        adapter_id,
+        revision=revision,
         allow_patterns=["adapter_config.json", "adapter_model.safetensors"],
     )
     engine = load_model()
@@ -179,9 +179,11 @@ if __name__ == "__main__":
     parser.add_argument("ranges", type=Path)
     parser.add_argument("--out", type=Path, default=Path(__file__).parent / "evidence" / "transfer")
     parser.add_argument("--run", action="store_true")
+    parser.add_argument("--adapter", default=ADAPTER)
+    parser.add_argument("--revision", default=REVISION)
     args = parser.parse_args()
     gold, inputs = read(args.ranges)
     if args.run:
-        args.out.mkdir(exist_ok=True, parents=True)
-        infer(inputs, args.out)
+        args.out.mkdir(exist_ok=False, parents=True)
+        infer(inputs, args.out, args.adapter, args.revision)
     sys.stdout.write(json.dumps(report(gold, inputs, args.out), indent=2) + "\n")
