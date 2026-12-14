@@ -1,0 +1,20 @@
+Paired model evaluation from the public repositories
+Halo blackwell-1.3.1 on one RTX PRO 6000, 2026-12-14 UTC
+The run.command in competition/submission.yaml ran four times in one job, with credentials unset.
+The first run includes the cold model download. Later runs share the Hugging Face download cache.
+Each invocation uses a new temporary checkout of the identical pinned evaluation code, fresh scores,
+and two new Python processes. The unadapted and adapted models answer the same questions.
+The recipe pins the base revision. The manifest pins the LoRA revision.
+
+Checkout                                 Run  Seconds  Base pairs  V3 pairs  Identical decision files
+b9da225f323f6deb8153d9db6b7fc401abca8b73  1    264      0/192       179/192   18/18
+b9da225f323f6deb8153d9db6b7fc401abca8b73  2    252      0/192       179/192   18/18
+3234528cc1a3f83be62a99ff418c4c1a2df29b55  1    251      0/192       179/192   18/18
+3234528cc1a3f83be62a99ff418c4c1a2df29b55  2    251      0/192       179/192   18/18
+
+Each time, cmp compared all nine output files per model with the public saved decisions.
+Reference directories in competition/undo/evidence/depth are base and extended-421.
+Each contains three fresh, three short and three long batches, plus a separate versions batch.
+Only the fresh batches enter the primary score. The optional versions batch needs npm-ranges.txt
+and was tested separately as recorded in depth-replay.txt. These reruns use the same examples
+and do not increase the statistical sample size.

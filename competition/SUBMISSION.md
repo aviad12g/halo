@@ -10,31 +10,32 @@
 
 ## What changed
 
-Undoing the assistant’s changes to a shared record should preserve other people’s work. V3 predicts one scope and one surviving value per field. A fixed function combines the predicted letters into a patch. Qwen2.5 proposed lessons and demonstrations, Qwen3 reviewed them and replay checked the labels. The critic’s isolated effect was mixed.
-
-After V2 struggled with longer logs, I added 8,192 replay-checked histories of two to twelve writes to its 8,192 conversations and trained from the same base. A control uses the same number of examples and steps, folding the prefix of each added history into the state before its final two writes. Token counts and targets can differ.
+Undo the assistant’s edits without overwriting other people’s work. Qwen2.5 proposed lessons and examples. Qwen3 reviewed them, and code replay checked the labels. The critic’s isolated effect was mixed. I added 8,192 histories of two to twelve writes to the original 8,192 conversations, then trained a new Nemotron LoRA with Halo. The model chooses the scope and each field’s surviving value. A fixed function assembles the patch.
 
 ## Results
 
-On 192 newly held-out five-field pairs, the base solved **0**, V2 solved **20** and [V3](https://huggingface.co/AviadCoh/keep-their-edits-v3) solved **179**. Both minimal patches must be exact. V3 changed a protected field in 8 of 384 records. Separate replay code solved 191 pairs with V3’s scope choice and 192 with V2’s. Across training seeds 421, 725 and 951 the two-write control solved 50, 36, 44 pairs and the longer histories solved 179, 159, 170.
+Both patches must be minimal and exact. On 192 new five-field pairs the base solved **0**, V2 solved **20** and [V3](https://huggingface.co/AviadCoh/keep-their-edits-v3) solved **179**. V3 changed a protected field in 8 of 384 records. Across training seeds 421, 725 and 951 the mixed histories solved 179, 159 and 170 pairs. A control that kept only the last two writes of each added history solved 50, 36 and 44. Training steps matched. Token counts and targets could differ.
 
-Earlier tests informed the redesign. V3 solved 268/288 short pairs, 174/192 stress pairs and 204/240 simulations using public npm releases and fictional editors. The [interactive writeup](https://huggingface.co/spaces/AviadCoh/keep-their-edits-v2) includes V2, the stage described in the public post, plus V3 and unrelated-skill probes.
+With only scope predicted and code replaying edits, the base solved 185 pairs, V2 solved 192 and V3 solved 191. Prefer replay when available. V3 expects named fields, known authors and absolute assignments. Its exact answers on unrelated free-response probes fell from the base’s 173/256 to 132/256. Review patches before applying them.
 
 ## Reproduce
 
-From a clean checkout of this branch in Halo 1.3.1 Blackwell with one RTX PRO 6000, run the first two commands for evaluation. The third trains from scratch.
+On one RTX PRO 6000 in Halo 1.3.1 Blackwell, the [manifest](submission.yaml) command runs both models. It fetches this same evaluator at a fixed revision into fresh scratch so it also works on upstream Halo.
 
 ~~~bash
-python competition/undo/evaluate_extended.py /tmp/check-base --model base
-python competition/undo/evaluate_extended.py /tmp/check-extended --model AviadCoh/keep-their-edits-v3
-bash competition/undo/run_extended.sh 421
+bash -ec 'd=$(mktemp -d)
+git -C "$d" init -q
+git -C "$d" fetch -q --depth=1 https://github.com/aviad12g/halo.git 3234528cc1a3f83be62a99ff418c4c1a2df29b55
+git -C "$d" checkout -q FETCH_HEAD -- competition/undo
+hf download AviadCoh/keep-their-edits-v3 adapter_config.json adapter_model.safetensors --revision 804dc63180183ae17c0920ad6e991b81cb7ceb6d --local-dir "$d/v3"
+echo "Base"
+python "$d/competition/undo/evaluate_extended.py" "$d/base-scores" --model base
+echo "V3"
+python "$d/competition/undo/evaluate_extended.py" "$d/v3-scores" --model "$d/v3"
+echo "Saved decisions in $d"'
 ~~~
 
-The [data](https://huggingface.co/datasets/AviadCoh/keep-their-edits-v2-data) use depth/train for V3 and evaluation/mixed for the five-field test. With the linked dataset’s npm-ranges.txt, run <code>python competition/undo/compare_depth.py npm-ranges.txt</code> to rescore all saved model decisions on CPU. See [the evidence](undo/evidence) and [manifest](submission.yaml) for source revisions.
-
-## Limits
-
-The system expects named fields, known authors and absolute assignments. Scope errors can cause damage even with replay. Review patches before applying them.
+Train with `bash competition/undo/run_extended.sh 421` from a fresh container on this branch. The [data](https://huggingface.co/datasets/AviadCoh/keep-their-edits-v2-data), [saved decisions](undo/evidence/depth), [replay checks](undo/evidence/command-replay.txt) and [interactive writeup](https://huggingface.co/spaces/AviadCoh/keep-their-edits-v2) cover the V2 experiment in the public post and the V3 extension.
 
 ## Acknowledgment
 

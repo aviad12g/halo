@@ -1,0 +1,115 @@
+{
+  "development": {
+    "base": {
+      "exact": 5,
+      "invalid": 0,
+      "collateral": 109,
+      "excess": 109,
+      "both": 0,
+      "cases": 128,
+      "pairs": 64,
+      "free": 174,
+      "mc": 134
+    },
+    "full": {
+      "exact": 126,
+      "invalid": 0,
+      "collateral": 1,
+      "excess": 1,
+      "both": 62,
+      "cases": 128,
+      "pairs": 64,
+      "free": 145,
+      "mc": 141
+    },
+    "12-50": {
+      "exact": 121,
+      "invalid": 0,
+      "collateral": 1,
+      "excess": 1,
+      "both": 57,
+      "cases": 128,
+      "pairs": 64,
+      "free": 150,
+      "mc": 138
+    },
+    "12-0": {
+      "exact": 87,
+      "invalid": 0,
+      "collateral": 6,
+      "excess": 6,
+      "both": 33,
+      "cases": 128,
+      "pairs": 64,
+      "free": 149,
+      "mc": 135
+    },
+    "17-50": {
+      "exact": 120,
+      "invalid": 0,
+      "collateral": 3,
+      "excess": 3,
+      "both": 56,
+      "cases": 128,
+      "pairs": 64,
+      "free": 156,
+      "mc": 144
+    },
+    "17-0": {
+      "exact": 93,
+      "invalid": 0,
+      "collateral": 8,
+      "excess": 8,
+      "both": 39,
+      "cases": 128,
+      "pairs": 64,
+      "free": 164,
+      "mc": 145
+    },
+    "24-50": {
+      "exact": 124,
+      "invalid": 0,
+      "collateral": 1,
+      "excess": 1,
+      "both": 60,
+      "cases": 128,
+      "pairs": 64,
+      "free": 155,
+      "mc": 142
+    },
+    "24-0": {
+      "exact": 108,
+      "invalid": 0,
+      "collateral": 11,
+      "excess": 11,
+      "both": 46,
+      "cases": 128,
+      "pairs": 64,
+      "free": 162,
+      "mc": 138
+    },
+    "32-50": {
+      "exact": 123,
+      "invalid": 0,
+      "collateral": 3,
+      "excess": 3,
+      "both": 59,
+      "cases": 128,
+      "pairs": 64,
+      "free": 114,
+      "mc": 136
+    },
+    "32-0": {
+      "exact": 119,
+      "invalid": 0,
+      "collateral": 7,
+      "excess": 7,
+      "both": 55,
+      "cases": 128,
+      "pairs": 64,
+      "free": 71,
+      "mc": 135
+    }
+  },
+  "eligible": []
+}
